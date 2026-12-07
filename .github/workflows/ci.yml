@@ -1,0 +1,60 @@
+# Flutter Universal CI — analysis + tests only.
+# Deliberately NO publish/deploy steps: releasing requires explicit,
+# authorized releases (see standards and docs/release).
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/**"
+      - "tools/**"
+      - "registry/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "packages/**"
+      - "tools/**"
+      - "registry/**"
+      - ".github/workflows/ci.yml"
+
+jobs:
+  core:
+    name: core (dart)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - run: cd packages/flutter_universal_core && dart pub get
+      - run: cd packages/flutter_universal_core && dart format --set-exit-if-changed .
+      - run: cd packages/flutter_universal_core && dart analyze
+      - run: cd packages/flutter_universal_core && dart test
+
+  cli:
+    name: cli (dart)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - run: cd tools/flutter_universal && dart pub get
+      - run: cd tools/flutter_universal && dart format --set-exit-if-changed .
+      - run: cd tools/flutter_universal && dart analyze
+      - run: cd tools/flutter_universal && dart test
+      # Read-only self-audit of this repository via the CLI itself.
+      - run: cd tools/flutter_universal && dart run bin/main.dart validate --skills-root ../../skills
+
+  widget-tests:
+    name: testing pkg (flutter)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter --version
+      - run: cd packages/flutter_universal_testing && flutter pub get
+      - run: flutter analyze packages/flutter_universal_testing
+      - run: cd packages/flutter_universal_testing && flutter test

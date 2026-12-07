@@ -35,9 +35,9 @@ capabilities:
     platforms: [n/a]
     min_tested_sdk: n/a
     install: Read registry/capabilities.yaml and docs/REGISTRY.md.
-    verify: dart run tools/flutter_universal/registry_check.dart   # structural lint (implemented with CLI in phase 6)
+    verify: dart run tools/flutter_universal/bin/main.dart validate
     evidence: docs/audits/
-    limitations: Automated schema validation pending CLI delivery.
+    limitations: Roadmap mapping coverage is reviewed manually.
     related: [ROADMAP.md, docs/REGISTRY.md]
 
   # ── A. Architecture ─────────────────────────────────────────────────────
@@ -554,7 +554,7 @@ capabilities:
     description: Standards + skills for discovering host-project facts before any change (the workflow mirrored by the CLI).
     version: 0.1.0
     category: ai
-    status: PLANNED
+    status: EXPERIMENTAL
     criteria: Discovery skill satisfies contract; mirrors CLI inspect exactly.
     depends_on: [FU-AI-001, FU-CLI-001]
     platforms: [n/a]
@@ -571,7 +571,7 @@ capabilities:
     description: Zero-UI reusable primitives — audit-report models, evidence/result types, capability schema types. Minimal dependencies.
     version: 0.1.0
     category: package
-    status: PLANNED
+    status: EXPERIMENTAL
     criteria: Public API documented; unit tests pass; format/analyze clean; depends only on meta/collection-grade needs.
     depends_on: [FU-TEST-001]
     platforms: [android, ios, web, windows, macos, linux]
@@ -587,7 +587,7 @@ capabilities:
     description: Test utilities — viewport harness that runs the responsive-matrix widget tests (capture layout exceptions, text-scale sweeps, keyboard insets).
     version: 0.1.0
     category: package
-    status: PLANNED
+    status: EXPERIMENTAL
     criteria: Harness executes the FU-UI-001 matrix on example widgets; all tests pass.
     depends_on: [FU-UI-001, FU-TEST-001]
     platforms: [android, ios, web, windows, macos, linux]  # widget tests run anywhere flutter test runs
@@ -620,7 +620,7 @@ capabilities:
     description: Dart CLI — doctor, inspect, audit, skills list/show, report/validate; JSON output; strictly read-only.
     version: 0.1.0
     category: cli
-    status: PLANNED
+    status: EXPERIMENTAL
     criteria: Unit-tested commands, input validation, deterministic output, no file writes outside explicit `--out`; help documented.
     depends_on: [FU-PKG-001, FU-REG-a01]
     platforms: [windows, macos, linux]
