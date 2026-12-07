@@ -4,7 +4,7 @@
 
 Flutter Universal combines portable AI-agent skills, reusable Flutter packages, a developer CLI, engineering standards, automated verification, and CI templates.
 
-> Status: Foundation scaffold (`0.1.0`) — architecture and standards are being established. This is not yet a production-ready framework or a guarantee that every project is overflow-free, secure, or performant.
+> **Current status (honest):** the documentation-first foundation (0.1.0) has been extended with tested core primitives (`flutter_universal_core`, `flutter_universal_testing`), a functional read-only CLI, ten canonical skills, agent adapters (format-verified, install-unverified), CI workflows, and one verified example. Statuses are tracked in [`registry/capabilities.yaml`](registry/capabilities.yaml) — read [`docs/REGISTRY.md`](docs/REGISTRY.md) for what PLANNED/EXPERIMENTAL/BETA/STABLE mean here. This is not yet a production-ready framework or a guarantee that every project is overflow-free, secure, or performant.
 
 ## Goals
 
@@ -19,13 +19,15 @@ Flutter Universal combines portable AI-agent skills, reusable Flutter packages, 
 ```text
 .
 ├── .github/                 # issue templates and CI workflows
-├── docs/                    # architecture, compatibility, release policy
-├── packages/                # reusable Dart/Flutter packages
-├── skills/                  # portable AI engineering skills
-├── standards/               # normative engineering standards
-├── templates/               # project and test templates
-├── tools/                   # CLI and audit tooling
-├── examples/                # reference application patterns
+├── agents/                  # verified agent adapters (claude/, codex/, cursor/)
+├── docs/                    # architecture, compatibility, audits, getting started
+├── examples/                # verified example apps (adaptive_form)
+├── packages/                # flutter_universal_core, flutter_universal_testing
+├── registry/                # machine-readable capability registry
+├── skills/                  # 10 canonical AI engineering skills
+├── standards/               # normative engineering standards (15 standards)
+├── templates/               # analysis_options + responsive test scaffold
+├── tools/                   # flutter-universal CLI + local gate script
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── ROADMAP.md
@@ -34,21 +36,19 @@ Flutter Universal combines portable AI-agent skills, reusable Flutter packages, 
 
 ## Quick start
 
-The initial release is documentation-first. Start with:
-
-1. [Architecture](docs/ARCHITECTURE.md)
-2. [Core standards](standards/README.md)
-3. [Roadmap](ROADMAP.md)
-4. [Skill authoring guide](skills/README.md)
-5. [Contribution guide](CONTRIBUTING.md)
-
-No global installation is required for this foundation milestone.
+1. [Getting started](docs/GETTING_STARTED.md) — run the CLI, use the skills/packages.
+2. [Architecture](docs/ARCHITECTURE.md)
+3. [Capability registry](registry/capabilities.yaml) + [status semantics](docs/REGISTRY.md)
+4. [Core standards](standards/README.md)
+5. [Skills](skills/README.md)
+6. [Compatibility](docs/COMPATIBILITY.md) — what was actually executed and where
+7. [Contribution guide](CONTRIBUTING.md)
 
 ## Design principles
 
 1. **Inspect before changing:** understand the host project's SDK, architecture, conventions, tests, and constraints first.
 2. **Opt in to mutations:** audit-only by default; require explicit approval for code changes, dependency upgrades, destructive operations, commits, pushes, and releases.
-3. **Evidence over claims:** report commands, test coverage, platform coverage, and known gaps.
+3. **Evidence over claims:** report commands, test coverage, platform coverage, and known gaps. Never mark a feature STABLE because its documentation exists; never claim a test passed without executing it.
 4. **Composable:** adopt one skill, package, template, or workflow without adopting the whole platform.
 5. **Compatibility is explicit:** declare tested Flutter/Dart versions, platforms, and dependencies.
 6. **No false universality:** distinguish universal guidance from project- or platform-specific implementation.
@@ -56,9 +56,7 @@ No global installation is required for this foundation milestone.
 
 ## AI-agent compatibility
 
-The canonical skills are plain Markdown with structured metadata. Agent-specific adapters may be added for Claude Code, Codex, Cursor, and other tools. Adapters must point to the canonical skill rather than silently forking its engineering rules.
-
-See [Agent compatibility](docs/AGENT_COMPATIBILITY.md).
+The canonical skills are plain Markdown with structured metadata. Agent adapters exist for Claude Code, Codex, and Cursor in `agents/`; adapters point to the canonical skill rather than silently forking its engineering rules. Formats were verified against official agent documentation; installed-behavior verification remains open (see `agents/README.md`).
 
 ## License
 
