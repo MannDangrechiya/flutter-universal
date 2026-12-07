@@ -1,0 +1,24 @@
+name: flutter_universal_testing
+description: >-
+  Widget-test harnesses for the Flutter Universal responsive matrix
+  (FU-UI-001): viewport cases with text scaling, keyboard insets, safe-area
+  padding, and automatic layout-exception capture.
+version: 0.1.0
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+# Informs consumers what this package claims to run on. Widget tests using the
+# harness run wherever `flutter test` runs (all Flutter platforms); real-device
+# verification of insets/text rendering remains manual per FU-UI-001.
+flutter:
+  uses-material-design: false

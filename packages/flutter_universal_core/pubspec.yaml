@@ -1,0 +1,19 @@
+name: flutter_universal_core
+description: >-
+  Zero-UI reusable primitives for the Flutter Universal platform: result and
+  failure types, audit-report models, and evidence/result semantics
+  (passed/failed/skipped/notApplicable). Pure Dart; no Flutter dependency.
+version: 0.1.0
+repository: https://example.invalid/flutter-universal/flutter_universal_core
+issue_tracker: https://example.invalid/flutter-universal/issues
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+# Deliberately dependency-free. Any dependency added here must be justified
+# in README.md (Limitations section) and reviewed for platform portability.
+dependencies: {}
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

@@ -1,0 +1,65 @@
+# flutter_universal_core
+
+Zero-UI reusable primitives for the Flutter Universal platform. **Pure Dart** — no Flutter dependency — so the CLI, packages, and agent tooling can share one vocabulary.
+
+## What's inside
+
+- **`Failure` / `FailureSource`** — normalized failure contract per FU-NET-001. Repositories convert transport/parse/domain errors into `Failure`s; UI code never branches on raw HTTP codes.
+- **`Evidence` / `VerificationState`** — the four-state verification semantics (`passed`, `failed`, `skipped`, `notApplicable`) enforced structurally; skipped/not-applicable records require a stated reason.
+- **`AuditReport`, `Finding`, `Severity`, `UnknownFact`** — audit-report models per FU-CORE-001; findings must carry evidence locations, unknowns are first-class.
+
+## Usage
+
+```dart
+import 'package:flutter_universal_core/flutter_universal_core.dart';
+
+// In a repository, at the error boundary:
+try {
+  final user = await api.fetchUser(id);
+  return ResultOk(user);
+} on SocketException {
+  return const Failure(
+    source: FailureSource.network,
+    message: 'No connection',
+    retryable: true,
+  );
+}
+
+// In a verification report:
+final evidence = Evidence.passed(
+  check: 'dart analyze',
+  command: 'dart analyze',
+  outputExcerpt: 'No issues found!',
+);
+```
+
+## API surface
+
+| Type | Purpose |
+|---|---|
+| `Failure`, `FailureSource` | domain error contract (FU-NET-001) |
+| `Evidence`, `VerificationState` | verification reporting (FU-TEST-001) |
+| `AuditReport`, `Finding`, `Severity`, `UnknownFact` | audit models (FU-CORE-001) |
+
+## Compatibility
+
+- Dart SDK `>=3.6.0 <4.0.0`. Tested against Dart 3.13.2 (Flutter 3.47.2 stable).
+- Platforms: all (pure Dart). No plugin platforms involved.
+- **Dependencies: none.** This is deliberate; any new dependency needs a documented justification.
+
+## Limitations
+
+- No Flutter-specific types (by design — see `flutter_universal_testing` for widget-side harnesses).
+- Not yet published; consume via path dependency. Publishing requires explicit maintainer authorization.
+- `Failure.code` has no fixed registry yet; adopters define their own stable codes.
+
+## Verification
+
+```bash
+cd packages/flutter_universal_core
+dart format --set-exit-if-changed .
+dart analyze
+dart test
+```
+
+Latest executed results are recorded in `docs/audits/` phase reports.

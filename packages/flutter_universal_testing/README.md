@@ -1,0 +1,62 @@
+# flutter_universal_testing
+
+Widget-test harnesses implementing the responsive verification matrix from standard FU-UI-001: your UI runs against every documented viewport case (compact phone, phone with keyboard, tablet, landscape, high text scaling), and any layout exception fails the test **with the case's name attached**.
+
+## Usage
+
+```dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_universal_testing/flutter_universal_testing.dart';
+
+for (final c in ViewportCase.fuResponsiveMatrix) {
+  testWidgets('login form adapts to ${c.name}', (tester) async {
+    await pumpViewportCase(tester, c, (context) => const LoginForm());
+    // optional: assertions inside the matching context
+    expect(find.text('Sign in'), findsOneWidget);
+  });
+}
+```
+
+A failing case reads:
+
+```
+viewport case compact-320x568@1.5x raised an exception:
+A RenderFlex overflowed by 80 pixels on the right. (+1 more)
+```
+
+## What it does
+
+- Configures the test surface: logical size × device pixel ratio (per `ViewportCase`).
+- Injects a `MediaQuery` below `MaterialApp` so text scaling (`TextScaler.linear`), keyboard `viewInsets`, and safe-area `padding` reach the widget tree exactly as configured.
+- Provides Material localizations so Material widgets build in tests.
+- Drains all layout exceptions via the framework's supported `takeException` channel and attributes them to the case; nothing is swallowed, nothing is pre-failed.
+
+## What it cannot do (honest limitations)
+
+- Simulates, does not reproduce, real OS text shaping, real keyboard metrics, or device-specific safe areas. Real-device/manual checks remain part of the FU-UI-001 matrix.
+- The bundled matrix (`ViewportCase.fuResponsiveMatrix`) is the **minimum**; projects should extend it (e.g., RTL locales, their real keyboard inset values).
+- An infinite-animation surface needs `settle: false` because the harness calls `pumpAndSettle` by default.
+
+## The bundled matrix
+
+| Case | Size (logical) | Notes |
+|---|---|---|
+| `compact-320x568@1.5x` | 320×568 | small phone, 1.5× text |
+| `phone-393x852-keyboard` | 393×852 | 291 px keyboard inset |
+| `tablet-800x1280` | 800×1280 | dpr 2.0 |
+| `landscape-1280x800` | 1280×800 | dpr 2.0 landscape |
+| `a11y-393x852@1.8x` | 393×852 | 1.8× accessibility scale |
+
+## Compatibility
+
+- Flutter dart SDK `>=3.6.0 <4.0.0`; tested against Flutter 3.47.2 stable / Dart 3.13.2.
+- Runs wherever `flutter test` runs. No plugin platforms; no assets.
+- Dependencies: `flutter` SDK only (`flutter_test` as dev dependency).
+
+## Verification
+
+```bash
+cd packages/flutter_universal_testing
+flutter analyze
+flutter test
+```
