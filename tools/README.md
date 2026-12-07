@@ -1,11 +1,7 @@
 # Tools
 
-The future `flutter_universal` CLI will begin with read-only project discovery and audit reports.
+## Implemented: the `flutter-universal` CLI
 
-Planned commands (not implemented yet):
-- `flutter-universal doctor`
-- `flutter-universal audit`
-- `flutter-universal skills list`
-- `flutter-universal report --format json`
+[`flutter_universal/`](flutter_universal/) is a working, read-only Dart CLI: `doctor`, `inspect`, `audit`, `report`, `skills`, `validate`. See its [README](flutter_universal/README.md) for usage, exit codes, and design guarantees. Original command plan (doctor/inspect/audit/skills/report) is implemented; `report` is implemented as `audit --format json`.
 
-No command in this scaffold should be assumed to exist. The first CLI release must not edit project files by default.
+The CLI defaults to read-only and never edits project files — matching this repository's original direction. Tests: 22 unit tests; command runs are recorded in `docs/audits/`.

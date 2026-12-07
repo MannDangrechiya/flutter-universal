@@ -95,4 +95,40 @@ class AuditReport {
   List<Finding> findingsBySeverity() => [...findings]..sort(
       (a, b) => a.severity.index.compareTo(b.severity.index),
     );
+
+  /// JSON representation for the CLI's `--format json` output.
+  Map<String, Object?> toJson() => {
+      'projectName': projectName,
+      'facts': facts,
+      'generatedAtEpochMs': generatedAtEpochMs,
+      'unknowns': [
+        for (final u in unknowns) {'topic': u.topic, 'reason': u.reason},
+      ],
+      'findings': [for (final f in findings) f.toJson()],
+      'evidence': [for (final e in evidence) e.toJson()],
+    };
+}
+
+/// JSON encoding for [Finding].
+extension FindingJson on Finding {
+  /// JSON representation.
+  Map<String, Object?> toJson() => {
+      'title': title,
+      'severity': severity.name,
+      'evidenceLocation': evidenceLocation,
+      'impact': impact,
+      if (recommendation != null) 'recommendation': recommendation,
+    };
+}
+
+/// JSON encoding for [Evidence].
+extension EvidenceJson on Evidence {
+  /// JSON representation.
+  Map<String, Object?> toJson() => {
+      'check': check,
+      'state': state.name,
+      'command': command,
+      'detail': detail,
+      'outputExcerpt': outputExcerpt,
+    };
 }

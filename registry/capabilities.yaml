@@ -101,7 +101,7 @@ capabilities:
     platforms: [documented-only(android), documented-only(ios), documented-only(web), documented-only(windows)]
     min_tested_sdk: n/a
     install: skills/flutter-zero-overflow-ui/SKILL.md (agent-specific adapters later).
-    verify: Tests: packages/flutter_universal_testing capture-layout-exception harness.
+    verify: "Tests: packages/flutter_universal_testing capture-layout-exception harness."
     evidence: baseline commit 5ea9b07
     limitations: Layout-exception detection is test-time only; does not model real OS text rendering.
     related: [FU-UI-001, FU-A11Y-001, FU-PKG-002]
@@ -174,7 +174,7 @@ capabilities:
   # ── D. State & navigation ───────────────────────────────────────────────
   - id: FU-STATE-001
     name: State-management standard (library-neutral)
-    description: Contracts for any state approach (Provider, Riverpod, Bloc, GetX, ValueNotifier/ChangeNotifier): ownership, testability, no forced migration.
+    description: "Contracts for any state approach (Provider, Riverpod, Bloc, GetX, ValueNotifier/ChangeNotifier): ownership, testability, no forced migration."
     version: 0.1.0
     category: state
     status: PLANNED
@@ -556,7 +556,7 @@ capabilities:
     category: ai
     status: PLANNED
     criteria: Discovery skill satisfies contract; mirrors CLI inspect exactly.
-    depends_on: [FU-AI-001, FU-CORE-001]
+    depends_on: [FU-AI-001, FU-CLI-001]
     platforms: [n/a]
     min_tested_sdk: n/a
     install: skills/discovery-audit/SKILL.md.
@@ -604,7 +604,7 @@ capabilities:
     version: n/a
     category: package
     status: PLANNED
-    criteria: The zero-empty-package rule: each candidate must document a concrete reuse case, pass tests, and declare platforms before entering this registry as its own entry.
+    criteria: "The zero-empty-package rule: each candidate must document a concrete reuse case, pass tests, and declare platforms before entering this registry as its own entry."
     depends_on: [FU-PKG-001]
     platforms: [n/a]
     min_tested_sdk: n/a

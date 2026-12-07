@@ -1,0 +1,28 @@
+name: flutter_universal
+description: >-
+  The flutter-universal CLI: read-only project discovery and audit for
+  Flutter/Dart projects. Detects SDK facts, inspects pubspec/analysis/test
+  configuration, lists the skills catalog, validates the capability registry,
+  and emits deterministic text or JSON reports. It never modifies a project.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  # flutter_universal_core: shared result/report semantics (path dep).
+  flutter_universal_core:
+    path: ../../packages/flutter_universal_core
+  # args: official Dart-team CLI argument parser.
+  args: ^2.4.2
+  # yaml: official Dart-team YAML parser, needed for pubspec/registry input
+  # formats that are themselves YAML.
+  yaml: ^3.1.2
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
+
+executables:
+  flutter-universal: flutter_universal
