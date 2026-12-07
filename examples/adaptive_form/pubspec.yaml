@@ -1,0 +1,20 @@
+name: adaptive_form
+description: Example app for the Flutter Universal responsive form standard (FU-UI-001 / FU-UI-102).
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_universal_testing:
+    path: ../../packages/flutter_universal_testing
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

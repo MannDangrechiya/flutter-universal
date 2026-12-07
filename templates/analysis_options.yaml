@@ -1,0 +1,19 @@
+# Template: analysis_options.yaml for Flutter projects adopting this
+# repository's standards. Tested with flutter_lints 6.x / Flutter 3.47.2
+# (recorded in docs/audits). Copy into your project root.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+# Rules beyond the lint set, chosen to match the repository's standards.
+linter:
+  rules:
+    - unawaited_futures
+    - close_sinks
+    - avoid_print
+    - prefer_single_quotes
+    - always_declare_return_types
+    - use_build_context_synchronously

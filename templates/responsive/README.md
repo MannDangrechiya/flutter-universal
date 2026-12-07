@@ -1,5 +1,8 @@
 # Responsive templates
 
-This directory will contain copyable responsive layout helpers and widget-test harnesses after their APIs have been validated against the supported Flutter SDK range.
+Copyable responsive assets, now implemented:
 
-Do not copy a helper into an app without reviewing its assumptions, constraints, and interaction with the app's existing theme/navigation architecture.
+- [`../widget-test-scaffold.dart`](../widget-test-scaffold.dart) — responsive test scaffold wired to the FU-UI-001 matrix via `flutter_universal_testing` (the harness formerly planned here; its executable form lives in `packages/flutter_universal_testing`).
+- [`../../packages/flutter_universal_testing/`](../../packages/flutter_universal_testing/) — the actual `ViewportCase` matrix and `pumpViewportCase` harness.
+
+The original caution stands: review a template's assumptions (constraints, theme, navigation) before copying it into an app.
