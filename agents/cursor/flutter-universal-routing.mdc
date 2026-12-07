@@ -1,0 +1,38 @@
+---
+description: >-
+  Flutter Universal routing rule for Cursor: when to read which canonical
+  skill file. Project rules (.mdc with frontmatter) per official Cursor docs.
+globs:
+  - "pubspec.yaml"
+  - "lib/**/*.dart"
+  - "test/**/*.dart"
+  - "analysis_options.yaml"
+alwaysApply: false
+---
+
+# Flutter Universal skill routing
+
+When your work matches one of the triggers below, open the referenced
+canonical skill file (relative to this repository's checkout — adjust the
+path prefix if this repo is vendored elsewhere) and follow it exactly. State
+clearly when a file is unavailable instead of improvising.
+
+| Trigger | Canonical skill |
+|---|---|
+| First audit of this project | @skills/flutter-discovery-audit/SKILL.md |
+| Architecture review / restructuring | @skills/flutter-architecture-audit/SKILL.md |
+| State lifecycle, routing, deep links | @skills/flutter-state-navigation/SKILL.md |
+| Networking/API/error contracts | @skills/flutter-networking-api/SKILL.md |
+| Test strategy/flakiness | @skills/flutter-testing-strategy/SKILL.md |
+| Security/privacy review | @skills/flutter-security-review/SKILL.md |
+| Performance profiling | @skills/flutter-performance-profiling/SKILL.md |
+| Persistence/offline | @skills/flutter-data-offline/SKILL.md |
+| Platform compatibility | @skills/flutter-platform-compatibility/SKILL.md |
+| Responsive/overflow UI work | @skills/flutter-zero-overflow-ui/SKILL.md |
+
+Standing rules that always apply:
+
+- Audit before editing; changes require explicit approval per batch.
+- Never claim a check passed without executing it; report skipped checks as
+  skipped, with reasons.
+- Never weaken tests, nor security controls.
