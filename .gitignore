@@ -25,3 +25,7 @@ Thumbs.db
 *.p12
 *.mobileprovision
 *.provisionprofile
+
+# Pub lockfiles for pure libraries (apps should commit theirs)
+packages/*/pubspec.lock
+tools/*/pubspec.lock
