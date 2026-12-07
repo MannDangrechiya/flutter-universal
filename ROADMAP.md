@@ -82,3 +82,7 @@ This roadmap is directional, not a promise of delivery dates. Each milestone mus
 - Image/video performance
 - Analytics and crash reporting
 - Enterprise modularization
+
+## Platform expansion (registry-tracked)
+
+All expansion work is tracked in `registry/capabilities.yaml` (see `docs/REGISTRY.md` for status semantics). The phase order is defined in `docs/audits/phase-0-preservation-report.md` §8 entry checklist and the expansion brief: preservation audit → registry → standards → skills → packages → CLI → CI → adapters → examples → validation → docs → release readiness. Status changes in the registry are the completion record for this roadmap; planned items must not be marked done here without a registry status promotion.

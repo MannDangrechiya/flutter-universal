@@ -1,0 +1,649 @@
+# Flutter Universal — Capability Registry
+#
+# Schema (each capability):
+#   id:            Stable identifier, never reused or renumbered. Matches ^(FU-(ARCH|UI|A11Y|STATE|NET|DATA|INT|PERF|SEC|TEST|PLAT|DEVOPS|AI|PKG|CLI|DOC)-\d{3})$ or ^(FU-REG-a\d{2})$.
+#   name:          Short, human-readable.
+#   description:   One or two sentences; scope-shaping, not marketing.
+#   version:       Version of this capability itself.
+#   category:      One of: architecture, ui, accessibility, state, networking, data, integrations, performance, security, testing, platform, devops, ai, package, cli, documentation, registry.
+#   status:        PLANNED | EXPERIMENTAL | BETA | STABLE | DEPRECATED
+#   criteria:      What must be true before status may be raised (promotion gate).
+#   depends_on:    Capability IDs (empty list if none).
+#   platforms:     Targets actually evidenced. "documented-only(platform)" marks untested claims. "n/a" for non-runtime capabilities.
+#   min_tested_sdk: Dart SDK constraint actually tested against, or "n/a".
+#   install:       How a consumer adopts it.
+#   verify:        Exact commands that produce evidence.
+#   evidence:      Where recorded results live.
+#   limitations:   Known gaps, stated honestly.
+#   related:       Skills/packages/standards referenced by stable ID or path.
+#
+# Rules:
+# - Status may only be raised after `criteria` are demonstrably met and recorded in `evidence`.
+# - Every item in ROADMAP.md must map to at least one id here.
+# - A "STABLE" status requires executed tests, not merely documentation.
+
+capabilities:
+  # ── Registry itself ─────────────────────────────────────────────────────
+  - id: FU-REG-a01
+    name: Capability registry
+    description: Machine-readable registry of every capability with status, dependency, platform, and evidence fields; the traceability root for roadmap items.
+    version: 0.1.0
+    category: registry
+    status: BETA
+    criteria: Schema documented; every roadmap item mapped; statuses honest; schema-checked mechanically.
+    depends_on: []
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Read registry/capabilities.yaml and docs/REGISTRY.md.
+    verify: dart run tools/flutter_universal/registry_check.dart   # structural lint (implemented with CLI in phase 6)
+    evidence: docs/audits/
+    limitations: Automated schema validation pending CLI delivery.
+    related: [ROADMAP.md, docs/REGISTRY.md]
+
+  # ── A. Architecture ─────────────────────────────────────────────────────
+  - id: FU-ARCH-001
+    name: Architecture decision guidance
+    description: Standards for choosing and documenting architecture (clean, feature-first, layered, DDD, modular) without enforcing one archetype on all projects.
+    version: 0.1.0
+    category: architecture
+    status: PLANNED
+    criteria: Standard written with requirement levels; ADR template provided; review checklist skill linked.
+    depends_on: [FU-REG-a01]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/architecture.md.
+    verify: Skills audit draws only on cited standard sections.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  - id: FU-ARCH-002
+    name: Legacy migration & technical-debt guidance
+    description: Incremental modernization, migration sequencing, and technical-debt tracking guidance for existing Flutter codebases.
+    version: 0.1.0
+    category: architecture
+    status: PLANNED
+    criteria: Standard written; migration skill validated on a real repository scenario.
+    depends_on: [FU-ARCH-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/architecture.md.
+    verify: skills list shows migration skill with verification workflow.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  # ── B. UI / UX ──────────────────────────────────────────────────────────
+  - id: FU-UI-001
+    name: Responsive layout & overflow resilience standard
+    description: Normative rules for constraint-driven layout, scroll/flex choices, insets, keyboards, and bounded overflow claims.
+    version: 0.1.0
+    category: ui
+    status: BETA
+    criteria: Review against current Flutter SDK documentation; keep existing content intact.
+    depends_on: []
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/responsive-ui.md.
+    verify: Manual review vs Material breakpoint guidance.
+    evidence: baseline commit 5ea9b07 (authored before this registry)
+    limitations: Waiting for release-review pass against current docs.
+    related: [skills/flutter-zero-overflow-ui, FU-UI-002]
+
+  - id: FU-UI-002
+    name: Zero-overflow UI skill (existing, preserved)
+    description: Agent workflow for responsive/overflow/accessibility auditing per the repo's skill contract.
+    version: 1.0.0
+    category: ui
+    status: BETA
+    criteria: Skill contract satisfied (baseline); companion viewport-harness utility provides executable verification.
+    depends_on: [FU-UI-001]
+    platforms: [documented-only(android), documented-only(ios), documented-only(web), documented-only(windows)]
+    min_tested_sdk: n/a
+    install: skills/flutter-zero-overflow-ui/SKILL.md (agent-specific adapters later).
+    verify: Tests: packages/flutter_universal_testing capture-layout-exception harness.
+    evidence: baseline commit 5ea9b07
+    limitations: Layout-exception detection is test-time only; does not model real OS text rendering.
+    related: [FU-UI-001, FU-A11Y-001, FU-PKG-002]
+
+  - id: FU-UI-101
+    name: Design-system standard
+    description: Tokens, themes, Material 3 / Cupertino conventions, dark+dynamically-colored themes, component-architecture guidance.
+    version: 0.1.0
+    category: ui
+    status: PLANNED
+    criteria: Standard written; example app demonstrates theme switching.
+    depends_on: [FU-UI-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/ui.md.
+    verify: examples/theme example builds and its tests pass.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  - id: FU-UI-102
+    name: State, feedback & interaction patterns
+    description: Loading/empty/error states, dialogs/sheets, forms and validation, animation and custom-paint engineering guidance.
+    version: 0.1.0
+    category: ui
+    status: PLANNED
+    criteria: Standard written; verified against example app patterns.
+    depends_on: [FU-UI-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/ui.md.
+    verify: examples build + widget tests pass.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  # ── C. Accessibility & i18n ─────────────────────────────────────────────
+  - id: FU-A11Y-001
+    name: Accessibility & text-scaling standard
+    description: Semantics, focus, targets, contrast, RTL, localization-aware text handling; never disable scaling to hide defects.
+    version: 0.1.0
+    category: accessibility
+    status: BETA
+    criteria: Existing document preserved; release review vs current docs pending.
+    depends_on: []
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/accessibility.md.
+    verify: Manual review; widget-level semantics test harness (FU-PKG-002).
+    evidence: baseline commit 5ea9b07
+    limitations: Contrast measurement is manual; not automated yet.
+    related: [FU-UI-002, FU-PKG-002]
+
+  - id: FU-A11Y-002
+    name: Accessibility & i18n tooling guidance
+    description: Automated semantics checks, gen-l10n workflows, locale tests (RTL, long strings, date/number formats).
+    version: 0.1.0
+    category: accessibility
+    status: PLANNED
+    criteria: Guidance written; l10n example compiles with gen_l10n.
+    depends_on: [FU-A11Y-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/accessibility.md + docs.
+    verify: flutter test in l10n sample.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  # ── D. State & navigation ───────────────────────────────────────────────
+  - id: FU-STATE-001
+    name: State-management standard (library-neutral)
+    description: Contracts for any state approach (Provider, Riverpod, Bloc, GetX, ValueNotifier/ChangeNotifier): ownership, testability, no forced migration.
+    version: 0.1.0
+    category: state
+    status: PLANNED
+    criteria: Standard explicitly library-neutral; tested-state example in docs.
+    depends_on: [FU-ARCH-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/state-and-navigation.md.
+    verify: skills/state-navigation references only these sections.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  - id: FU-STATE-002
+    name: Navigation & routing standard
+    description: Navigator/go_router patterns, deep links, nested stacks, guards, auth routing, restoration, lifecycle, predictive-back guidance.
+    version: 0.1.0
+    category: state
+    status: PLANNED
+    criteria: Standard written; deep-link test example provided.
+    depends_on: [FU-STATE-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/state-and-navigation.md.
+    verify: example navigation tests pass.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  # ── E. Backend & networking ─────────────────────────────────────────────
+  - id: FU-NET-001
+    name: Networking standard
+    description: REST/GraphQL/WebSocket guidance, client architecture (Dio/http), retries, cancellation, pagination, error normalization, observability.
+    version: 0.1.0
+    category: networking
+    status: PLANNED
+    criteria: Standard written; error-and-retry contract covered by tests in a reference package.
+    depends_on: [FU-ARCH-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/backend-and-networking.md.
+    verify: package tests for error normalization/retry (if implemented).
+    evidence: docs/audits/
+    limitations: None yet.
+    related: [FU-PKG-003]
+
+  - id: FU-NET-002
+    name: Networking skill
+    description: Agent workflow to audit/introduce API layers, auth handling, and error contracts safely.
+    version: 0.1.0
+    category: networking
+    status: PLANNED
+    criteria: Skill satisfies the 8-point contract; security gates explicit.
+    depends_on: [FU-NET-001, FU-SEC-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: skills/networking-api/SKILL.md.
+    verify: skills list.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  # ── F. Data & offline ───────────────────────────────────────────────────
+  - id: FU-DATA-001
+    name: Data & offline-first standard
+    description: SQLite/Drift/Isar/Hive/sharedpreferences/secure-storage trade-off guidance, migrations, sync, conflict resolution, repository abstractions.
+    version: 0.1.0
+    category: data
+    status: PLANNED
+    criteria: Standard documents trade-offs rather than declaring one best store; migration guidance testable.
+    depends_on: [FU-ARCH-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/data-and-offline.md.
+    verify: example repository test suite.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  # ── G. Integrations ─────────────────────────────────────────────────────
+  - id: FU-INT-001
+    name: Integration module standard
+    description: Every integration (Firebase, Supabase, payments, maps, BLE, camera, docs) declares setup, platform support, permissions, security, testability, no credentials.
+    version: 0.1.0
+    category: integrations
+    status: PLANNED
+    criteria: Template authored; all shipped module docs follow it.
+    depends_on: [FU-PLAT-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference integrations/ directory.
+    verify: Each module checklist present.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: [FU-PLAT-001]
+
+  - id: FU-INT-101
+    name: Firebase integration modules
+    description: Auth, Firestore, Storage, FCM, Crashlytics, Analytics, Remote Config — setup, permissions, security notes.
+    version: 0.1.0
+    category: integrations
+    status: EXPERIMENTAL
+    criteria: Docs complete per FU-INT-001; smoke-test example compiles.
+    depends_on: [FU-INT-001]
+    platforms: [documented-only(android), documented-only(ios), documented-only(web), documented-only(macos)]
+    min_tested_sdk: n/a
+    install: integrations/firebase/*.md.
+    verify: Manual setup on developer device (never automated).
+    evidence: docs/audits/
+    limitations: No CI can verify Firebase without project credentials; documented-only by design.
+    related: []
+
+  # ── H. Performance ──────────────────────────────────────────────────────
+  - id: FU-PERF-001
+    name: Performance standard
+    description: DevTools profiling workflows, startup/jank/rebuild/memory criteria, benchmark infrastructure, evidence-first claims.
+    version: 0.1.0
+    category: performance
+    status: PLANNED
+    criteria: Standard written; requires measured before/after evidence in reports.
+    depends_on: [FU-TEST-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/performance.md.
+    verify: Professional is not claimed without run evidence (rule enforced in skills).
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  - id: FU-PERF-002
+    name: Performance skill
+    description: Agent workflow to profile, locate regressions, and produce before/after evidence.
+    version: 0.1.0
+    category: performance
+    status: PLANNED
+    criteria: Skill satisfies contract; forbid fabricated improvements.
+    depends_on: [FU-PERF-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: skills/performance-profiling/SKILL.md.
+    verify: skills list.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  # ── I. Security ─────────────────────────────────────────────────────────
+  - id: FU-SEC-001
+    name: Security & privacy hygiene standard
+    description: Secrets, secure storage, logging, TLS, permissions, server-vs-client trust boundaries.
+    version: 0.1.0
+    category: security
+    status: BETA
+    criteria: Existing document preserved; release-reviewed.
+    depends_on: []
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/security.md.
+    verify: Manual review.
+    evidence: baseline commit 5ea9b07
+    limitations: Scope limited to hygiene; automation is FU-SEC-002.
+    related: [FU-SEC-002]
+
+  - id: FU-SEC-002
+    name: Security automation gates
+    description: Secret scanning, dependency-audit workflow, release security checklist, MASVS mapping.
+    version: 0.1.0
+    category: security
+    status: PLANNED
+    criteria: CI workflow runs and reports honestly; checklist reviewed.
+    depends_on: [FU-SEC-001, FU-DEVOPS-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: .github/workflows + standards/security.md.
+    verify: CI run output on a real PR (recorded).
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  # ── J. Testing & QA ─────────────────────────────────────────────────────
+  - id: FU-TEST-001
+    name: Verification & test-evidence standard
+    description: Test layers, determinism, exception-aware assertions, evidence recording; passed/failed/skipped/n-a reporting.
+    version: 0.1.0
+    category: testing
+    status: BETA
+    criteria: Existing document preserved; 4-state reporting formalized.
+    depends_on: []
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/testing.md.
+    verify: All repo test runs follow it.
+    evidence: baseline commit 5ea9b07
+    limitations: Manual/device matrices remain manual.
+    related: [FU-PKG-002, FU-TEST-002]
+
+  - id: FU-TEST-002
+    name: Testing-strategy skill
+    description: Agent workflow to establish layered testing for a host project without weakening gates.
+    version: 0.1.0
+    category: testing
+    status: PLANNED
+    criteria: Skill satisfies contract; explicitly forbids test-weakening.
+    depends_on: [FU-TEST-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: skills/testing-strategy/SKILL.md.
+    verify: skills list.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  # ── K. Platforms ────────────────────────────────────────────────────────
+  - id: FU-PLAT-001
+    name: Platform capability-declaration standard
+    description: Declare supported platforms, tested SDKs, permissions, degraded features; shared Dart APIs do not imply uniform behavior.
+    version: 0.1.0
+    category: platform
+    status: BETA
+    criteria: Existing document preserved; release-reviewed.
+    depends_on: []
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Reference standards/platforms.md.
+    verify: Registry platform fields follow it.
+    evidence: baseline commit 5ea9b07
+    limitations: None yet.
+    related: []
+
+  - id: FU-PLAT-101
+    name: Android platform guide
+    description: Lifecycle, permissions, signing, Play Store workflow, troubleshooting for Android targets.
+    version: 0.1.0
+    category: platform
+    status: EXPERIMENTAL
+    criteria: Steps validated on the local toolchain where possible (gradle/signing cannot run in CI without secrets).
+    depends_on: [FU-PLAT-001]
+    platforms: [android]
+    min_tested_sdk: n/a
+    install: docs/platforms/android.md.
+    verify: flutter build apk --debug (recorded when executed).
+    evidence: docs/audits/
+    limitations: Signing validated only with test keys.
+    related: []
+
+  - id: FU-PLAT-102
+    name: iOS platform guide
+    description: Lifecycle, permissions, signing, TestFlight, troubleshooting for iOS targets.
+    version: 0.1.0
+    category: platform
+    status: EXPERIMENTAL
+    criteria: Authored from official Apple/flutter docs; build steps UNTESTED on this host (Windows).
+    depends_on: [FU-PLAT-001]
+    platforms: [documented-only(ios)]
+    min_tested_sdk: n/a
+    install: docs/platforms/ios.md.
+    verify: Not executable locally; explicitly listed as UNTESTED.
+    evidence: docs/audits/
+    limitations: Cannot be verified on a Windows host.
+    related: []
+
+  - id: FU-PLAT-103
+    name: Web platform guide
+    description: Flutter web build/deploy guidance, limitations matrix (canvas renderers, routing quirks).
+    version: 0.1.0
+    category: platform
+    status: EXPERIMENTAL
+    criteria: flutter build web runs locally with recorded output.
+    depends_on: [FU-PLAT-001]
+    platforms: [web]
+    min_tested_sdk: n/a
+    install: docs/platforms/web.md.
+    verify: flutter build web (recorded).
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  - id: FU-PLAT-104
+    name: Windows desktop guide
+    description: Windows packaging, signing, permissions, troubleshooting — first-class because the maintainer host is Windows.
+    version: 0.1.0
+    category: platform
+    status: EXPERIMENTAL
+    criteria: flutter build windows runs locally with recorded output.
+    depends_on: [FU-PLAT-001]
+    platforms: [windows]
+    min_tested_sdk: n/a
+    install: docs/platforms/windows.md.
+    verify: flutter build windows (recorded).
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  - id: FU-PLAT-105
+    name: macOS & Linux platform guides
+    description: Desktop lifecycle, entitlements/sandboxing (macOS), snap/deb packaging (Linux).
+    version: 0.1.0
+    category: platform
+    status: EXPERIMENTAL
+    criteria: Authored from official docs; build steps UNTESTED on this host.
+    depends_on: [FU-PLAT-001]
+    platforms: [documented-only(macos), documented-only(linux)]
+    min_tested_sdk: n/a
+    install: docs/platforms/{macos,linux}.md.
+    verify: Not executable locally; listed as UNTESTED.
+    evidence: docs/audits/
+    limitations: Cannot be verified on a Windows host.
+    related: []
+
+  # ── L. DevOps & release ─────────────────────────────────────────────────
+  - id: FU-DEVOPS-001
+    name: CI workflows (analysis, test, build matrix)
+    description: GitHub Actions for format/analyze/test across Dart packages; honest skipped-state reporting.
+    version: 0.1.0
+    category: devops
+    status: PLANNED
+    criteria: Workflow files authored and validated (locally equivalent commands executed).
+    depends_on: [FU-TEST-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: .github/workflows/*.yml.
+    verify: Same commands executed locally and recorded.
+    evidence: docs/audits/
+    limitations: Workflow execution requires the public repository (blocker carried from Phase 0).
+    related: []
+
+  - id: FU-DEVOPS-002
+    name: Release engineering guidance
+    description: Versioning, changelogs, build flavors/release notes, rollback planning, signing checklists, dependency updates; no automated deploy without opt-in.
+    version: 0.1.0
+    category: devops
+    status: PLANNED
+    criteria: Docs written; release checklist reviewed against gate rules.
+    depends_on: [FU-DEVOPS-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: docs/release/README.md.
+    verify: Manual review.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  # ── M. AI & automation ──────────────────────────────────────────────────
+  - id: FU-AI-001
+    name: Skill contract & format
+    description: The canonical 8-point skill contract plus machine-checkable format rules (frontmatter, sections).
+    version: 0.1.0
+    category: ai
+    status: BETA
+    criteria: Existing skills/README.md preserved; automated format check added.
+    depends_on: [FU-REG-a01]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: skills/README.md.
+    verify: registry/schema check for every SKILL.md frontmatter.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
+
+  - id: FU-AI-002
+    name: Agent adapters
+    description: Verified, agent-specific installation adapters (Claude Code, Codex, Cursor, generic markdown) pointing to canonical skills.
+    version: 0.1.0
+    category: ai
+    status: PLANNED
+    criteria: Each adapter validated against current official agent documentation; unvalidated ones stay EXPERIMENTAL.
+    depends_on: [FU-AI-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: agents/<agent>/README.md.
+    verify: Per-adapter installation check recorded vs official docs.
+    evidence: docs/audits/
+    limitations: Format verification requires web research each release.
+    related: []
+
+  - id: FU-AI-003
+    name: Project-discovery & audit engine (skill layer)
+    description: Standards + skills for discovering host-project facts before any change (the workflow mirrored by the CLI).
+    version: 0.1.0
+    category: ai
+    status: PLANNED
+    criteria: Discovery skill satisfies contract; mirrors CLI inspect exactly.
+    depends_on: [FU-AI-001, FU-CORE-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: skills/discovery-audit/SKILL.md.
+    verify: Cross-checked with CLI inspect output examples.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: [FU-CORE-001, FU-CLI-001]
+
+  # ── Packages ────────────────────────────────────────────────────────────
+  - id: FU-PKG-001
+    name: flutter_universal_core
+    description: Zero-UI reusable primitives — audit-report models, evidence/result types, capability schema types. Minimal dependencies.
+    version: 0.1.0
+    category: package
+    status: PLANNED
+    criteria: Public API documented; unit tests pass; format/analyze clean; depends only on meta/collection-grade needs.
+    depends_on: [FU-TEST-001]
+    platforms: [android, ios, web, windows, macos, linux]
+    min_tested_sdk: ">=3.6 <4.0.0"
+    install: packages/flutter_universal_core (path dependency until published; publishing requires explicit authorization).
+    verify: cd packages/flutter_universal_core && dart format --set-exit-if-changed . && dart analyze && dart test
+    evidence: docs/audits/
+    limitations: Pure Dart; no Flutter tests.
+    related: [FU-CLI-001, FU-REG-a01]
+
+  - id: FU-PKG-002
+    name: flutter_universal_testing
+    description: Test utilities — viewport harness that runs the responsive-matrix widget tests (capture layout exceptions, text-scale sweeps, keyboard insets).
+    version: 0.1.0
+    category: package
+    status: PLANNED
+    criteria: Harness executes the FU-UI-001 matrix on example widgets; all tests pass.
+    depends_on: [FU-UI-001, FU-TEST-001]
+    platforms: [android, ios, web, windows, macos, linux]  # widget tests run anywhere flutter test runs
+    min_tested_sdk: ">=3.6 <4.0.0"
+    install: packages/flutter_universal_testing (path dependency).
+    verify: cd packages/flutter_universal_testing && flutter analyze && flutter test
+    evidence: docs/audits/
+    limitations: Simulates insets/scales in the tester; real-device confirmation still required for full claims.
+    related: [FU-UI-001, FU-UI-002]
+
+  - id: FU-PKG-003
+    name: flutter_universal_networking / errors / layout / accessibility / design_system
+    description: Conditional package candidates — only created when a demonstrated, testable reusable use case exists.
+    version: n/a
+    category: package
+    status: PLANNED
+    criteria: The zero-empty-package rule: each candidate must document a concrete reuse case, pass tests, and declare platforms before entering this registry as its own entry.
+    depends_on: [FU-PKG-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: Not available; see packages/README.md gate.
+    verify: n/a
+    evidence: n/a
+    limitations: None of these packages exist at registry v0.1.0; claiming otherwise would violate the evidence rule.
+    related: [FU-NET-001, FU-UI-001]
+
+  # ── CLI ─────────────────────────────────────────────────────────────────
+  - id: FU-CLI-001
+    name: flutter-universal CLI (read-only)
+    description: Dart CLI — doctor, inspect, audit, skills list/show, report/validate; JSON output; strictly read-only.
+    version: 0.1.0
+    category: cli
+    status: PLANNED
+    criteria: Unit-tested commands, input validation, deterministic output, no file writes outside explicit `--out`; help documented.
+    depends_on: [FU-PKG-001, FU-REG-a01]
+    platforms: [windows, macos, linux]
+    min_tested_sdk: ">=3.6 <4.0.0"
+    install: dart run tools/flutter_universal/bin/main.dart --help  (global activation after publishing requires authorization)
+    verify: cd tools/flutter_universal && dart analyze && dart test
+    evidence: docs/audits/
+    limitations: No automatic mutations ever; no network by default.
+    related: [FU-AI-003]
+
+  # ── Documentation ───────────────────────────────────────────────────────
+  - id: FU-DOC-001
+    name: Documentation set
+    description: Getting started, agent setup, CLI/package usage, standards index, troubleshooting, FAQ, compatibility matrix.
+    version: 0.1.0
+    category: documentation
+    status: PLANNED
+    criteria: Every documented command/example actually executed at least once with results recorded.
+    depends_on: [FU-REG-a01, FU-CLI-001, FU-PKG-001]
+    platforms: [n/a]
+    min_tested_sdk: n/a
+    install: docs/.
+    verify: Doc examples cross-checked against actual CLI/test output.
+    evidence: docs/audits/
+    limitations: None yet.
+    related: []
