@@ -276,14 +276,14 @@ capabilities:
     description: Auth, Firestore, Storage, FCM, Crashlytics, Analytics, Remote Config — setup, permissions, security notes.
     version: 0.1.0
     category: integrations
-    status: EXPERIMENTAL
+    status: PLANNED
     criteria: Docs complete per FU-INT-001; smoke-test example compiles.
     depends_on: [FU-INT-001]
     platforms: [documented-only(android), documented-only(ios), documented-only(web), documented-only(macos)]
     min_tested_sdk: n/a
     install: integrations/firebase/*.md.
     verify: Manual setup on developer device (never automated).
-    evidence: docs/audits/
+    evidence: none yet — no artifact exists
     limitations: No CI can verify Firebase without project credentials; documented-only by design.
     related: []
 
@@ -408,14 +408,14 @@ capabilities:
     description: Lifecycle, permissions, signing, Play Store workflow, troubleshooting for Android targets.
     version: 0.1.0
     category: platform
-    status: EXPERIMENTAL
+    status: PLANNED
     criteria: Steps validated on the local toolchain where possible (gradle/signing cannot run in CI without secrets).
     depends_on: [FU-PLAT-001]
     platforms: [android]
     min_tested_sdk: n/a
     install: docs/platforms/android.md.
     verify: flutter build apk --debug (recorded when executed).
-    evidence: docs/audits/
+    evidence: none yet — no artifact exists
     limitations: Signing validated only with test keys.
     related: []
 
@@ -424,14 +424,14 @@ capabilities:
     description: Lifecycle, permissions, signing, TestFlight, troubleshooting for iOS targets.
     version: 0.1.0
     category: platform
-    status: EXPERIMENTAL
+    status: PLANNED
     criteria: Authored from official Apple/flutter docs; build steps UNTESTED on this host (Windows).
     depends_on: [FU-PLAT-001]
     platforms: [documented-only(ios)]
     min_tested_sdk: n/a
     install: docs/platforms/ios.md.
     verify: Not executable locally; explicitly listed as UNTESTED.
-    evidence: docs/audits/
+    evidence: none yet — no artifact exists
     limitations: Cannot be verified on a Windows host.
     related: []
 
@@ -440,14 +440,14 @@ capabilities:
     description: Flutter web build/deploy guidance, limitations matrix (canvas renderers, routing quirks).
     version: 0.1.0
     category: platform
-    status: EXPERIMENTAL
+    status: PLANNED
     criteria: flutter build web runs locally with recorded output.
     depends_on: [FU-PLAT-001]
     platforms: [web]
     min_tested_sdk: n/a
     install: docs/platforms/web.md.
     verify: flutter build web (recorded).
-    evidence: docs/audits/
+    evidence: none yet — no artifact exists
     limitations: None yet.
     related: []
 
@@ -456,14 +456,14 @@ capabilities:
     description: Windows packaging, signing, permissions, troubleshooting — first-class because the maintainer host is Windows.
     version: 0.1.0
     category: platform
-    status: EXPERIMENTAL
+    status: PLANNED
     criteria: flutter build windows runs locally with recorded output.
     depends_on: [FU-PLAT-001]
     platforms: [windows]
     min_tested_sdk: n/a
     install: docs/platforms/windows.md.
     verify: flutter build windows (recorded).
-    evidence: docs/audits/
+    evidence: none yet — no artifact exists
     limitations: None yet.
     related: []
 
@@ -472,14 +472,14 @@ capabilities:
     description: Desktop lifecycle, entitlements/sandboxing (macOS), snap/deb packaging (Linux).
     version: 0.1.0
     category: platform
-    status: EXPERIMENTAL
+    status: PLANNED
     criteria: Authored from official docs; build steps UNTESTED on this host.
     depends_on: [FU-PLAT-001]
     platforms: [documented-only(macos), documented-only(linux)]
     min_tested_sdk: n/a
     install: docs/platforms/{macos,linux}.md.
     verify: Not executable locally; listed as UNTESTED.
-    evidence: docs/audits/
+    evidence: none yet — no artifact exists
     limitations: Cannot be verified on a Windows host.
     related: []
 
