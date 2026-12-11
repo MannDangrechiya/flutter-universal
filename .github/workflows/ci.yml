@@ -10,12 +10,14 @@ on:
       - "packages/**"
       - "tools/**"
       - "registry/**"
+      - "examples/**"
       - ".github/workflows/ci.yml"
   pull_request:
     paths:
       - "packages/**"
       - "tools/**"
       - "registry/**"
+      - "examples/**"
       - ".github/workflows/ci.yml"
 
 jobs:
@@ -58,3 +60,18 @@ jobs:
       - run: cd packages/flutter_universal_testing && flutter pub get
       - run: flutter analyze packages/flutter_universal_testing
       - run: cd packages/flutter_universal_testing && flutter test
+
+  example-tests:
+    name: adaptive_form example (flutter)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter --version
+      - run: cd examples/adaptive_form && flutter pub get
+      - run: cd examples/adaptive_form && dart format --set-exit-if-changed --output=none .
+      - run: flutter analyze examples/adaptive_form
+      - run: cd examples/adaptive_form && flutter test

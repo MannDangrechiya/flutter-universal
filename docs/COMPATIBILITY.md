@@ -4,13 +4,13 @@
 
 | Artifact | Flutter | Dart | Host | Evidence |
 |---|---|---|---|---|
-| flutter_universal_core | — (pure Dart) | 3.13.2 | Windows x64 | 13 unit tests passed, analyze clean (Phases 5–7 runs) |
-| flutter_universal (CLI) | — (pure Dart) | 3.13.2 | Windows x64 | 22 unit tests passed; doctor/inspect/audit/report/skills/validate executed |
-| flutter_universal_testing | 3.47.2 stable | 3.13.2 | Windows x64 | 11 widget tests passed, analyze clean |
-| adaptive_form example | 3.47.2 stable | 3.13.2 | Windows x64 | 9 widget tests passed, analyze clean, `flutter build web` not attempted (see platforms) |
+| flutter_universal_core | — (pure Dart) | 3.14.0 | Windows x64 | 13 unit tests passed, format & analyze clean (also tested on 3.13.2) |
+| flutter_universal (CLI) | — (pure Dart) | 3.14.0 | Windows x64 | 22 unit tests passed, format & analyze clean; doctor/inspect/audit/report/skills/validate executed |
+| flutter_universal_testing | 3.50.1 stable | 3.14.0 | Windows x64 | 11 widget tests passed, format & analyze clean (also tested on 3.47.2) |
+| adaptive_form example | 3.50.1 stable | 3.14.0 | Windows x64 | 9 widget tests passed, format & analyze clean, `flutter build web` not attempted (see platforms) |
 | CI (GitHub Actions) | stable channel (workflow pins `channel: stable`, no exact version) | — | ubuntu-latest (as authored) | **authored, not executed** — no public repository/runners yet |
 
-Declared SDK range of the packages: `>=3.6.0 <4.0.0`. This is inferred-compatible, not tested across that whole range; only 3.13.2 has executed runs.
+Declared SDK range of the packages: `>=3.6.0 <4.0.0`. This is inferred-compatible, not tested across that whole range; executed runs exist only on Dart 3.13.2 / Flutter 3.47.2 and Dart 3.14.0 / Flutter 3.50.1.
 
 ## Platforms
 

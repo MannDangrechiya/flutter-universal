@@ -13,6 +13,14 @@ Installs Flutter Universal routing as a Cursor **project rule**. Format verified
 - The rule fires on Dart/pubspec contexts (`globs`) and tells Cursor to read the matching canonical `SKILL.md`.
 - Canonical content still lives in `skills/` — the rule routes, it does not duplicate rules.
 
-## Untested here
+## End-to-end verification procedure (not yet executed)
 
-No Cursor instance was driven by this repository's build process; file-reference behavior across repo boundaries (@-mentions) must be confirmed in a real workspace before this adapter can be promoted past EXPERIMENTAL.
+Status: **NOT VERIFIED** (no live Cursor instance driven in this environment).
+
+1. **Setup**: In a sample Flutter project, place this repo at `flutter-universal/` and copy `agents/cursor/flutter-universal-routing.mdc` to `.cursor/rules/flutter-universal-routing.mdc` (updating the `skills/...` path prefix if needed).
+2. **Glob activation check**: Open a `.dart` file or `pubspec.yaml` in Cursor and open Agent/Chat.
+   - Expected: Cursor attaches `flutter-universal-routing.mdc` as an active project rule.
+3. **Cross-boundary skill lookup**: Ask: *"Audit this screen for responsive overflow issues."*
+   - Expected: Cursor resolves and reads `flutter-universal/skills/flutter-zero-overflow-ui/SKILL.md` rather than improvising rules.
+4. **Approval gate check**: Verify the agent runs a read-only audit first and requests explicit approval before modifying files.
+5. **Pass criteria**: All 4 steps succeed in a live Cursor workspace; record the Cursor version and date in `agents/README.md` before promoting `FU-AI-002`.

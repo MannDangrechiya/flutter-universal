@@ -7,7 +7,7 @@
 
 ## Environment requirements
 
-- Flutter SDK 3.x stable. This repository was built and verified against **Flutter 3.47.2 / Dart 3.13.2** (Windows x64 host).
+- Flutter SDK 3.x stable. This repository was verified against **Flutter 3.50.1 / Dart 3.14.0** (Windows x64 host; previously verified on Flutter 3.47.2 / Dart 3.13.2).
 - Git.
 
 ## Use the skills in your own project
@@ -54,7 +54,13 @@ See `packages/flutter_universal_testing/README.md` (header + usage) — the widg
 ## Verify everything in this repository
 
 ```bash
-bash tools/verify_all.sh     # 9 gates; latest local run: 9/9 passed
+bash tools/verify_all.sh     # macOS/Linux/Git Bash
+```
+
+Or on Windows PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/verify_all.ps1
 ```
 
 ## FAQ
