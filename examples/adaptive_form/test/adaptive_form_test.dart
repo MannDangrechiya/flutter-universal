@@ -1,4 +1,6 @@
 import 'package:adaptive_form/adaptive_form.dart';
+// Preserves Flutter <3.47 compatibility (sdk: >=3.6.0 <4.0.0).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

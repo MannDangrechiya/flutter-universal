@@ -1,6 +1,6 @@
 import 'dart:ui' show Size;
 
-import 'package:flutter/material.dart' show EdgeInsets;
+import 'package:flutter/widgets.dart' show EdgeInsets;
 
 /// One configuration of the responsive verification surface.
 ///
