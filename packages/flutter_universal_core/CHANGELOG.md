@@ -2,6 +2,15 @@
 
 All notable changes to `flutter_universal_core` are documented here. Format based on Keep a Changelog; package follows SemVer. Statuses stay honest: scope of the 1.0.0 stability claim is the documented API surface (`Evidence`, `Failure`, `AuditReport` and related types).
 
+## [1.0.1] - 2026-12-13
+
+### Fixed
+- Metadata: the description is now inside the 60-180 character range that
+  pub.dev requires, and `repository` points at this package's folder so the
+  source URL verifies.
+- Added `example/main.dart` so the pub.dev example tab has content and the
+  documentation score is complete. No API change.
+
 ## [1.0.0] - 2026-12-11
 
 ### Added

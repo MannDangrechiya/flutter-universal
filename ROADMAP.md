@@ -2,15 +2,16 @@
 
 This roadmap is directional, not a promise of delivery dates. Each milestone must have acceptance criteria and evidence before being marked complete.
 
-## 0.1.0 — Foundation (current)
+## 0.1.0 — Foundation (done)
 
 - [x] Define scope, license, and agent-neutral principles.
 - [x] Establish repository layout.
 - [x] Document architecture and contribution expectations.
 - [x] Define initial engineering standards.
 - [x] Add the first responsive UI skill specification.
-- [ ] Create the public GitHub repository and configure branch protections.
-- [ ] Add maintainers, issue labels, and release process.
+- [x] Create the public GitHub repository.
+- [ ] Configure branch protections.
+- [x] Add maintainers, issue labels, and release process.
 
 **Exit criteria:** repository structure is reviewed, docs are internally consistent, and project ownership/repository settings are configured.
 

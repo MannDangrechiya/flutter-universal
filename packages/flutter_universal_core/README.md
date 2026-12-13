@@ -53,8 +53,8 @@ final evidence = Evidence.passed(
 ## Limitations
 
 - No Flutter-specific types (by design — see `flutter_universal_testing` for widget-side harnesses).
-- Not yet published; consume via path dependency. Publishing requires explicit maintainer authorization.
 - `Failure.code` has no fixed registry yet; adopters define their own stable codes.
+- No JSON serialization helpers yet; add your own mapping at the boundary.
 
 ## Verification
 
@@ -75,6 +75,17 @@ dependencies:
 ```
 
 Published on pub.dev: https://pub.dev/packages/flutter_universal_core
+
+## Example
+
+A runnable example is in [`example/main.dart`](example/main.dart).
+
+## Related packages
+
+- [`flutter_universal_testing`](https://pub.dev/packages/flutter_universal_testing) —
+  the widget-test harness whose results become `Evidence`.
+- [`dart_core_toolkit`](https://pub.dev/packages/dart_core_toolkit) — `Result`
+  and exception types for the same boundary.
 
 Or as a path dependency from a local clone:
 

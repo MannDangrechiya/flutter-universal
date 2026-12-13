@@ -5,6 +5,9 @@ All notable changes to `flutter_universal_testing` are documented here. Format b
 ## [1.1.0] - 2026-12-13
 
 ### Added
+- `example/` app and test that run a sign-in form through the whole matrix.
+- Metadata: shorter description inside the pub.dev range and a `repository`
+  URL that points at this package's folder.
 - New default matrix case `a11y-320x568@2.0x`: the extreme small-screen + 200% text-scale combination (the layout-bug class that normal widget tests miss). Consumers running the default matrix will now execute 6 cases; a failure here means a genuine overflow, not a harness issue.
 
 ## [1.0.0] - 2026-12-11

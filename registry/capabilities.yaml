@@ -569,7 +569,7 @@ capabilities:
   - id: FU-PKG-001
     name: flutter_universal_core
     description: Zero-UI reusable primitives — audit-report models, evidence/result types, capability schema types. Minimal dependencies.
-    version: 1.0.0
+    version: 1.0.1
     category: package
     status: STABLE
     criteria: Executed tests across verifiable platforms + release review recorded. Verified - 13/13 unit tests, analyzer-clean, compiles and links for web and Android (Phase 18 builds). Limitation - iOS/macOS/Linux targets not yet built (Phase 18 section 4).
@@ -585,10 +585,10 @@ capabilities:
   - id: FU-PKG-002
     name: flutter_universal_testing
     description: Test utilities — viewport harness that runs the responsive-matrix widget tests (capture layout exceptions, text-scale sweeps, keyboard insets).
-    version: 1.0.0
+    version: 1.1.0
     category: package
     status: STABLE
-    criteria: Harness executes the FU-UI-001 matrix on example widgets; all tests pass. Verified - 11/11 harness self-tests + 9/9 example tests, compiles and links for web and Android (Phase 18). Limitation - iOS/macOS/Linux targets not yet built; layout-exception detection is test-time only (Phase 18 section 7).
+    criteria: Harness executes the FU-UI-001 matrix on example widgets; all tests pass. Verified - 12/12 harness self-tests + 6/6 example viewport cases (Phase 23), compiles and links for web and Android (Phase 18). Limitation - iOS/macOS/Linux targets not yet built; layout-exception detection is test-time only (Phase 18 section 7).
     depends_on: [FU-UI-001, FU-TEST-001]
     platforms: [android, ios, web, windows, macos, linux]  # widget tests run anywhere flutter test runs
     min_tested_sdk: ">=3.6 <4.0.0"

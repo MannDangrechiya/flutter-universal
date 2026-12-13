@@ -49,12 +49,48 @@ A RenderFlex overflowed by 80 pixels on the right. (+1 more)
 | `tablet-800x1280` | 800×1280 | dpr 2.0 |
 | `landscape-1280x800` | 1280×800 | dpr 2.0 landscape |
 | `a11y-393x852@1.8x` | 393×852 | 1.8× accessibility scale |
+| `a11y-320x568@2.0x` | 320×568 | smallest screen at 2× text |
+
+## Example
+
+[`example/`](example/) holds a small sign-in form and a test that runs it
+through every case:
+
+```dart
+for (final c in ViewportCase.fuResponsiveMatrix) {
+  testWidgets('SignInCard fits ${c.name}', (tester) async {
+    await pumpViewportCase(tester, c, (_) => const SignInCard());
+    expect(find.text('Sign in'), findsOneWidget);
+  });
+}
+```
+
+Run it with `cd example && flutter test`.
+
+## Requirements
+
+- Flutter 3.24 or newer.
+- Dart SDK 3.6 or newer.
+- Dependencies: `flutter` and `flutter_test` from the SDK only.
+
+## Platforms
+
+Tests run wherever `flutter test` runs: Android, iOS, Windows, macOS, and
+Linux. The harness itself is a test-time tool; it ships no app code.
+
+## Related packages
+
+- [`flutter_universal_core`](https://pub.dev/packages/flutter_universal_core) —
+  the `Evidence` records these tests feed.
+- [`flutter_glass_ui`](https://pub.dev/packages/flutter_glass_ui) and
+  [`flutter_book_viewer`](https://pub.dev/packages/flutter_book_viewer) —
+  widget packages that can be checked with this harness.
 
 ## Compatibility
 
 - Flutter dart SDK `>=3.6.0 <4.0.0`; tested against Flutter 3.47.2 stable / Dart 3.13.2.
 - Runs wherever `flutter test` runs. No plugin platforms; no assets.
-- Dependencies: `flutter` SDK only (`flutter_test` as dev dependency).
+- Dependencies: `flutter` and `flutter_test` from the SDK.
 
 ## Verification
 

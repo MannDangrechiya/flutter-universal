@@ -41,8 +41,13 @@ packages set `// ignore_for_file: deprecated_member_use` on files that import
 
 ## Publish (authorized step)
 
-**Done for 0.2.0 on 2026-12-13** — all four toolkit packages were published by
+**Done for 0.2.1 on 2026-12-13** — all four toolkit packages were published by
 the maintainer account. Keep the commands below for the next release.
+
+**Also released:** `flutter_universal_core` 1.0.1 and `flutter_universal_testing`
+1.1.0 (shorter descriptions, `example/` folders, and subfolder repository URLs
+so pub.dev can verify each package). Publish them with `dart pub publish` /
+`flutter pub publish` from their package folders.
 
 Publish in this order, from each package directory:
 

@@ -73,12 +73,13 @@ Each adapter documents exactly what was verified and what wasn't, plus update/re
 
 ---
 
-## Current status (v1.0.0 — honest)
+## Current status (honest)
 
 | Part | Status |
 |---|---|
-| `flutter_universal_core`, `flutter_universal_testing`, FU-UI-001 standard | **STABLE** — 55 tests executed, web + Android builds verified in CI |
-| CLI and 10 skills | Usable today, format-verified |
+| `flutter_universal_core` 1.0.1, `flutter_universal_testing` 1.1.0, FU-UI-001 standard | **STABLE** — 13 + 12 tests pass locally, example app passes 6/6 viewport cases, web + Android builds verified in CI |
+| `dart_core_toolkit`, `dart_api_response_kit`, `flutter_glass_ui`, `flutter_book_viewer` | **EXPERIMENTAL** — published at 0.2.1, 160/160 pub points each, 67 + 58 + 22 + 25 tests |
+| CLI and 10 skills | Usable today, 22 CLI tests, format-verified |
 | Agent adapters (Claude Code / Codex / Cursor) | **EXPERIMENTAL** — live in-agent verification still open |
 | iOS / macOS / Linux builds | **NOT YET VERIFIED** — need macOS / Linux machines; packages contain no platform-specific code |
 

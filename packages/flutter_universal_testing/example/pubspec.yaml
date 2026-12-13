@@ -1,0 +1,17 @@
+name: flutter_universal_testing_example
+description: Runnable example for flutter_universal_testing.
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_universal_testing:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
