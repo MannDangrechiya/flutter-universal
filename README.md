@@ -4,7 +4,7 @@
 
 Flutter Universal combines portable AI-agent skills, reusable Flutter packages, a developer CLI, engineering standards, automated verification, and CI templates.
 
-> **Current status (honest):** the documentation-first foundation (0.1.0) has been extended with tested core primitives (`flutter_universal_core`, `flutter_universal_testing`), a functional read-only CLI, ten canonical skills, agent adapters (format-verified, install-unverified), CI workflows, and one verified example. Statuses are tracked in [`registry/capabilities.yaml`](registry/capabilities.yaml) — read [`docs/REGISTRY.md`](docs/REGISTRY.md) for what PLANNED/EXPERIMENTAL/BETA/STABLE mean here. This is not yet a production-ready framework or a guarantee that every project is overflow-free, secure, or performant.
+> **Current status (v1.0.0, honest):** the platform core is stable — `flutter_universal_core`, `flutter_universal_testing` and the FU-UI-001 standard are SemVer-committed STABLE capabilities with executed evidence (55 package/example tests, verified web and Android builds). The read-only CLI, ten canonical skills and five BETA standards are usable today; agent adapters remain EXPERIMENTAL (format-verified, live agent verification open); 26 capabilities remain PLANNED. Statuses are tracked in [`registry/capabilities.yaml`](registry/capabilities.yaml) — read [`docs/REGISTRY.md`](docs/REGISTRY.md) for what PLANNED/EXPERIMENTAL/BETA/STABLE mean here. Stable core does not mean a guarantee that every project is overflow-free, secure, or performant.
 
 ## Goals
 
@@ -57,6 +57,21 @@ Flutter Universal combines portable AI-agent skills, reusable Flutter packages, 
 ## AI-agent compatibility
 
 The canonical skills are plain Markdown with structured metadata. Agent adapters exist for Claude Code, Codex, and Cursor in `agents/`; adapters point to the canonical skill rather than silently forking its engineering rules. Formats were verified against official agent documentation; installed-behavior verification remains open (see `agents/README.md`).
+
+## Supported platforms (v1.0.0 evidence)
+
+| Platform | Status | Evidence |
+|---|---|---|
+| Android | VERIFIED | `flutter build apk --debug` (Phase 18) + CI `build-android` job |
+| Web | VERIFIED | `flutter build web` (Phase 18) + CI `build-web` job |
+| Windows | PARTIALLY VERIFIED | package tests run on Windows host; desktop-target build requires VS Build Tools |
+| iOS | BLOCKED | requires macOS/Xcode; no platform-specific code exists |
+| macOS | BLOCKED | requires macOS/Xcode; no platform-specific code exists |
+| Linux | BLOCKED | no local WSL; CI runs tests on ubuntu but no Linux build job |
+
+The packages contain no platform channels or native code; see
+[`docs/audits/phase-18-cross-platform-verification-report.md`](docs/audits/phase-18-cross-platform-verification-report.md)
+for the full matrix and commands.
 
 ## License
 

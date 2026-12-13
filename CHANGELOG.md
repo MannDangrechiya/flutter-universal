@@ -2,6 +2,22 @@
 
 All notable changes to Flutter Universal are documented here.
 
+## [1.0.0] - 2026-12-11
+
+### Added
+- First stable release of the platform core: `flutter_universal_core` 1.0.0 and `flutter_universal_testing` 1.0.0 are SemVer-committed STABLE packages with in-package LICENSE files and real repository metadata.
+- FU-UI-001 (responsive layout & overflow resilience) promoted to STABLE on executed evidence.
+- CI: additive `build-web` and `build-android` jobs (ephemeral platform scaffolding, no deploy steps).
+- `docs/MIGRATION.md`, `docs/PUBLISHING_CHECKLIST.md`, README supported-platforms matrix.
+
+### Changed
+- Registry: `FU-PKG-001`, `FU-PKG-002` promoted EXPERIMENTAL → STABLE; `FU-UI-001` BETA → STABLE (limitations recorded in each entry).
+
+### Not claimed stable (honest scope)
+- Agent adapters remain EXPERIMENTAL (live agent verification open — Phase 17).
+- iOS/macOS/Linux builds remain unverified (Phase 18 blockers).
+- 5 standards stay BETA; 26 capabilities stay PLANNED.
+
 ## [0.1.0] - Unreleased
 
 ### Added

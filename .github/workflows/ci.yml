@@ -75,3 +75,38 @@ jobs:
       - run: cd examples/adaptive_form && dart format --set-exit-if-changed --output=none .
       - run: flutter analyze examples/adaptive_form
       - run: cd examples/adaptive_form && flutter test
+
+  # Phase 19 remediation (approved): continuous platform-build evidence.
+  # Platform scaffolding is generated ephemerally in CI and NOT committed.
+  build-web:
+    name: web build (adaptive_form)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter --version
+      - name: Generate ephemeral web scaffolding (not committed)
+        run: cd examples/adaptive_form && flutter create --platforms=web .
+      - run: cd examples/adaptive_form && flutter pub get
+      - run: cd examples/adaptive_form && flutter build web
+
+  build-android:
+    name: android build (adaptive_form)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate ephemeral android scaffolding (not committed)
+        run: cd examples/adaptive_form && flutter create --platforms=android .
+      - run: cd examples/adaptive_form && flutter pub get
+      - run: cd examples/adaptive_form && flutter build apk --debug
