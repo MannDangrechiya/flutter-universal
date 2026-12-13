@@ -652,7 +652,7 @@ capabilities:
   - id: FU-PKG-004
     name: dart_core_toolkit
     description: Zero-dependency Dart core toolkit - Result/Success/Failure types with guard helpers, AppException hierarchy, Money value objects, phone validation, structured logging.
-    version: 0.2.0
+    version: 0.2.1
     category: package
     status: EXPERIMENTAL
     criteria: Zero-empty-package rule satisfied - API pre-existed on pub.dev (0.1.0); upgraded in-repo with src-split, doc comments and 67 passing tests; analyzer-clean. Limitation - not yet consumed by a production app; pure Dart.
@@ -668,7 +668,7 @@ capabilities:
   - id: FU-PKG-005
     name: dart_api_response_kit
     description: Networking abstractions - ApiResponse envelope with HTTP semantics, ApiException with status-class helpers, PagedResult, exponential-backoff RetryPolicy with injectable sleep.
-    version: 0.2.0
+    version: 0.2.1
     category: package
     status: EXPERIMENTAL
     criteria: Zero-empty-package rule satisfied - API pre-existed on pub.dev (0.1.0); upgraded in-repo with src-split, doc comments and 58 passing tests; analyzer-clean. Limitation - transport layer not exercised against a live server; pure Dart.
@@ -684,7 +684,7 @@ capabilities:
   - id: FU-UI-003
     name: flutter_glass_ui
     description: Glassmorphic Flutter components - frosted GlassButton/GlassCard, WindowSize breakpoint classification, PressableScale feedback, overflow-safe StatusBadge with semantics.
-    version: 0.2.0
+    version: 0.2.1
     category: ui
     status: EXPERIMENTAL
     criteria: Zero-empty-package rule satisfied - pre-existed on pub.dev (0.1.0); upgraded in-repo with 22 widget tests including large-text-scale overflow checks and semantics-label replacement; analyzer-clean. Limitation - glass effect not visually verified on all target platforms.
@@ -700,7 +700,7 @@ capabilities:
   - id: FU-UI-004
     name: flutter_book_viewer
     description: Photo-book Flutter widgets - swipeable BookFlipViewer with two-page spreads, normalized CollageSlot/CollageGrid with templates, PageIndicator.
-    version: 0.2.0
+    version: 0.2.1
     category: ui
     status: EXPERIMENTAL
     criteria: Zero-empty-package rule satisfied - pre-existed on pub.dev (0.1.0); upgraded in-repo with 25 widget tests (page changes, spreads, collage positioning, slot bounds, page indicator); analyzer-clean. Limitation - no real page-flip animation yet (PageView-based).

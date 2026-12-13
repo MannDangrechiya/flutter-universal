@@ -69,6 +69,31 @@ void main() {
 
 A runnable example is in [`example/main.dart`](example/main.dart).
 
+## Requirements
+
+- Dart SDK 3.6 or newer.
+- No runtime dependencies and no Flutter dependency.
+
+## Platforms
+
+Pure Dart, so it runs on Android, iOS, web, Windows, macOS, Linux, and in
+server or CLI code.
+
+## Related packages
+
+- [`dart_api_response_kit`](https://pub.dev/packages/dart_api_response_kit) —
+  HTTP response envelope, paging, and retry policy.
+- [`flutter_universal_core`](https://pub.dev/packages/flutter_universal_core) —
+  `Failure` and `Evidence` contracts.
+
+## Issues and contributions
+
+Report a bug or request a feature in the
+[issue tracker](https://github.com/MannDangrechiya/flutter-universal/issues).
+Read
+[CONTRIBUTING.md](https://github.com/MannDangrechiya/flutter-universal/blob/main/CONTRIBUTING.md)
+before you open a pull request.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

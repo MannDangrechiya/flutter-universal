@@ -76,6 +76,31 @@ Options:
 
 A runnable example is in [`example/main.dart`](example/main.dart).
 
+## Requirements
+
+- Dart SDK 3.6 or newer.
+- No runtime dependencies. Add `package:http` or Dio yourself.
+
+## Platforms
+
+Pure Dart, so it runs on Android, iOS, web, Windows, macOS, Linux, and in
+server or CLI code.
+
+## Related packages
+
+- [`dart_core_toolkit`](https://pub.dev/packages/dart_core_toolkit) — `Result`,
+  exceptions, and logging that pair with these models.
+- [`flutter_universal_core`](https://pub.dev/packages/flutter_universal_core) —
+  the normalized `Failure` contract.
+
+## Issues and contributions
+
+Report a bug or request a feature in the
+[issue tracker](https://github.com/MannDangrechiya/flutter-universal/issues).
+Read
+[CONTRIBUTING.md](https://github.com/MannDangrechiya/flutter-universal/blob/main/CONTRIBUTING.md)
+before you open a pull request.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

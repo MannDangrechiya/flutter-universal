@@ -1,7 +1,7 @@
 name: flutter_glass_ui
 description: 'Reusable Flutter glassmorphic UI components: frosted glass cards and buttons, responsive breakpoints, pressable-scale feedback, and status badges.'
-version: 0.2.0
-repository: https://github.com/MannDangrechiya/flutter-universal
+version: 0.2.1
+repository: https://github.com/MannDangrechiya/flutter-universal/tree/main/packages/flutter_glass_ui
 issue_tracker: https://github.com/MannDangrechiya/flutter-universal/issues
 homepage: https://github.com/MannDangrechiya/flutter-universal
 topics:

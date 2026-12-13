@@ -1,3 +1,11 @@
+## 0.2.1 - 2026-12-13
+
+- Documentation: full README with requirements, widget reference table,
+  accessibility notes, runnable example, and links (the 0.2.0 archive shipped
+  the short README).
+- Metadata: `repository` now points at this package's folder in the monorepo,
+  so pub.dev can verify the source location and award the pubspec points.
+
 ## 0.2.0 - 2026-12-13
 
 - Added `GlassCard` for frosted-glass surfaces with blur, tint, border, and

@@ -93,6 +93,32 @@ CollageGrid(
 
 A runnable app is in [`example/`](example/).
 
+## Requirements
+
+- Flutter 3.24 or newer.
+- Dart SDK 3.6 or newer.
+- No runtime dependencies beyond the Flutter SDK.
+
+## Platforms
+
+Android, iOS, web, Windows, macOS, and Linux. The widgets use only core
+Flutter widgets.
+
+## Related packages
+
+- [`flutter_glass_ui`](https://pub.dev/packages/flutter_glass_ui) — glass
+  buttons, cards, and badges.
+- [`flutter_universal_testing`](https://pub.dev/packages/flutter_universal_testing)
+  — responsive viewport tests for these widgets.
+
+## Issues and contributions
+
+Report a bug or request a feature in the
+[issue tracker](https://github.com/MannDangrechiya/flutter-universal/issues).
+Read
+[CONTRIBUTING.md](https://github.com/MannDangrechiya/flutter-universal/blob/main/CONTRIBUTING.md)
+before you open a pull request.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

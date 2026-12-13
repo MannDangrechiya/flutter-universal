@@ -1,7 +1,7 @@
 name: dart_core_toolkit
 description: 'A lightweight, zero-dependency Dart core toolkit: Result types, AppException hierarchy, Money value objects, phone validation, and structured logging.'
-version: 0.2.0
-repository: https://github.com/MannDangrechiya/flutter-universal
+version: 0.2.1
+repository: https://github.com/MannDangrechiya/flutter-universal/tree/main/packages/dart_core_toolkit
 issue_tracker: https://github.com/MannDangrechiya/flutter-universal/issues
 homepage: https://github.com/MannDangrechiya/flutter-universal
 topics:

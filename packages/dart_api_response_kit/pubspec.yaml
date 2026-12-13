@@ -1,7 +1,7 @@
 name: dart_api_response_kit
 description: 'Lightweight networking abstractions for Dart and Flutter: ApiResponse, ApiException with HTTP semantics, PagedResult, and exponential-backoff RetryPolicy.'
-version: 0.2.0
-repository: https://github.com/MannDangrechiya/flutter-universal
+version: 0.2.1
+repository: https://github.com/MannDangrechiya/flutter-universal/tree/main/packages/dart_api_response_kit
 issue_tracker: https://github.com/MannDangrechiya/flutter-universal/issues
 homepage: https://github.com/MannDangrechiya/flutter-universal
 topics:
