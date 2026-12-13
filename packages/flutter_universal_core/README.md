@@ -71,10 +71,10 @@ Latest executed results are recorded in `docs/audits/` phase reports.
 
 ```yaml
 dependencies:
-  flutter_universal_core: ^1.0.0
+  flutter_universal_core: ^1.1.0
 ```
 
-Published on pub.dev: https://pub.dev/packages/flutter_universal_core
+Published on pub.dev: https://pub.dev/packages/flutter_universal_core (latest published: `1.0.1`; `1.1.0` is in this repo awaiting publish).
 
 ## Example
 

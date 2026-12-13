@@ -2,6 +2,12 @@
 
 All notable changes to `flutter_universal_core` are documented here. Format based on Keep a Changelog; package follows SemVer. Statuses stay honest: scope of the 1.0.0 stability claim is the documented API surface (`Evidence`, `Failure`, `AuditReport` and related types).
 
+## [1.1.0] - 2026-12-13
+
+### Added
+- `FindingConfidence` (`confirmed` / `potentialRisk`) and optional `ruleId`, `category`, `confidence`, `skill`, and `evidenceSnippet` fields on `Finding`.
+- Optional `schemaVersion` field on `AuditReport` (used by `flutter_universal doctor` `1.1.0` JSON output while keeping `1.0.x` JSON keys backward-compatible).
+
 ## [1.0.1] - 2026-12-13
 
 ### Fixed

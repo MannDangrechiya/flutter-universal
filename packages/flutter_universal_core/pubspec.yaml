@@ -2,7 +2,7 @@ name: flutter_universal_core
 description: >-
   Zero-UI Dart primitives for normalized failures, four-state verification
   evidence, and audit reports. Pure Dart, no dependencies.
-version: 1.0.1
+version: 1.1.0
 repository: https://github.com/MannDangrechiya/flutter-universal/tree/main/packages/flutter_universal_core
 issue_tracker: https://github.com/MannDangrechiya/flutter-universal/issues
 homepage: https://github.com/MannDangrechiya/flutter-universal
