@@ -14,11 +14,13 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Public harness code (lib/src/matrix.dart) calls fail()/addTearDown from
+  # flutter_test, so consumers' test runs need it as a real dependency.
+  flutter_test:
+    sdk: flutter
 
 dev_dependencies:
   flutter_lints: ^6.0.0
-  flutter_test:
-    sdk: flutter
 
 # Informs consumers what this package claims to run on. Widget tests using the
 # harness run wherever `flutter test` runs (all Flutter platforms); real-device
