@@ -20,3 +20,19 @@ updates:
     directory: "/tools/flutter_universal"
     schedule:
       interval: "monthly"
+  - package-ecosystem: "pub"
+    directory: "/packages/dart_core_toolkit"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "pub"
+    directory: "/packages/dart_api_response_kit"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "pub"
+    directory: "/packages/flutter_glass_ui"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "pub"
+    directory: "/packages/flutter_book_viewer"
+    schedule:
+      interval: "monthly"

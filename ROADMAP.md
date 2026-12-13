@@ -17,40 +17,40 @@ This roadmap is directional, not a promise of delivery dates. Each milestone mus
 
 ## 0.2.0 — Core skills
 
-- Architecture discovery and audit
-- Responsive UI and accessibility
-- State management and navigation
-- API/networking and error handling
-- Testing strategy and code quality
-- Agent adapters that reference canonical skills
+- [x] Architecture discovery and audit
+- [x] Responsive UI and accessibility
+- [x] State management and navigation
+- [x] API/networking and error handling
+- [x] Testing strategy and code quality
+- [x] Agent adapters that reference canonical skills
 
 **Exit criteria:** each skill has scope, prerequisites, safe workflow, output contract, verification steps, and known limitations.
 
 ## 0.3.0 — Reusable packages
 
-- `flutter_universal_core`: shared diagnostics/contracts only where a stable API is justified
-- `flutter_universal_layout`: adaptive layout primitives and helpers
-- `flutter_universal_test`: test utilities and viewport harnesses
+- [x] `flutter_universal_core`: shared diagnostics/contracts only where a stable API is justified
+- [ ] `flutter_universal_layout`: adaptive layout primitives and helpers (deferred per FU-PKG-003; `flutter_glass_ui` covers `WindowSize` breakpoints)
+- [x] `flutter_universal_testing` (provisional `flutter_universal_test`): test utilities and viewport harnesses
 
 **Exit criteria:** packages have documented APIs, tests, supported SDK ranges, examples, and pub.dev readiness review. Package names are provisional.
 
 ## 0.4.0 — CLI and project audit
 
-- Project inventory and SDK detection
-- Read-only audit report
-- Skill recommendation based on detected project characteristics
-- Explicitly approved fix planning
-- Machine-readable JSON report
+- [x] Project inventory and SDK detection
+- [x] Read-only audit report
+- [x] Skill recommendation based on detected project characteristics
+- [ ] Explicitly approved fix planning
+- [x] Machine-readable JSON report
 
 **Exit criteria:** CLI defaults to read-only, has tests, handles unknown project configurations safely, and never silently edits files.
 
 ## 0.5.0 — Verification and CI
 
-- Formatting and analyzer checks
-- Unit/widget/integration test templates
-- Responsive viewport matrix
-- Dependency and secret scanning
-- GitHub Actions reusable workflows
+- [x] Formatting and analyzer checks
+- [x] Unit/widget/integration test templates
+- [x] Responsive viewport matrix
+- [ ] Dependency and secret scanning
+- [x] GitHub Actions reusable workflows
 
 **Exit criteria:** checks run on supported CI runners and report platform coverage accurately.
 

@@ -201,3 +201,19 @@ jobs:
           DART
       - run: cd examples/adaptive_form && flutter pub get
       - run: cd examples/adaptive_form && flutter build apk --debug
+
+  pub-dry-run:
+    name: pub publish --dry-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: cd packages/flutter_universal_core && dart pub get && dart pub publish --dry-run
+      - run: cd packages/dart_core_toolkit && dart pub get && dart pub publish --dry-run
+      - run: cd packages/dart_api_response_kit && dart pub get && dart pub publish --dry-run
+      - run: cd packages/flutter_universal_testing && flutter pub get && flutter pub publish --dry-run
+      - run: cd packages/flutter_glass_ui && flutter pub get && flutter pub publish --dry-run
+      - run: cd packages/flutter_book_viewer && flutter pub get && flutter pub publish --dry-run

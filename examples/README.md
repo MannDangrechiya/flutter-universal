@@ -8,7 +8,7 @@ Examples demonstrate small, focused patterns rather than prescribing one univers
   - 4 behavior widget tests (layout, validation gating, submit flow), all passing;
   - 5 matrix widget tests driven by `flutter_universal_testing` across the full FU-UI-001 viewport matrix, all passing.
 
-  Verified: `flutter analyze` clean, `flutter test` 9/9 (see docs/audits for the executed run).
+  Verified: `flutter analyze` clean, `flutter test` **9/9** (4 behavior + 5 matrix tests; see `docs/audits/` and `tools/verify_all.ps1`).
 
   ```bash
   cd examples/adaptive_form && flutter test

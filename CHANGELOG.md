@@ -38,6 +38,13 @@ Published to pub.dev on 2026-12-13: `dart_core_toolkit`, `dart_api_response_kit`
 - iOS/macOS/Linux builds remain unverified (Phase 18 blockers).
 - 5 standards stay BETA; 26 capabilities stay PLANNED.
 
+## [2026-12-13] — Package Releases (`pub.dev`)
+
+### Released
+- `flutter_universal_core` `1.0.1`: published to `pub.dev` with `160/160` pub points.
+- `flutter_universal_testing` `1.1.0`: published to `pub.dev` with `160/160` pub points.
+- `dart_core_toolkit`, `dart_api_response_kit`, `flutter_glass_ui`, `flutter_book_viewer` (`0.2.1`): published to `pub.dev` with `160/160` pub points each.
+
 ## [0.1.0] - Unreleased
 
 ### Added

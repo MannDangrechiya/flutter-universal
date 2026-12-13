@@ -36,12 +36,17 @@ The CLI never writes to the audited project. The only supported write is `--out 
 
 ## Use the packages in a Flutter app
 
-`pubspec.yaml`:
+Add `flutter_universal_testing` from pub.dev:
+
+```bash
+flutter pub add --dev flutter_universal_testing
+```
+
+Or in `pubspec.yaml`:
 
 ```yaml
-dependencies:
-  flutter_universal_testing:
-    path: ../flutter-universal/packages/flutter_universal_testing
+dev_dependencies:
+  flutter_universal_testing: ^1.1.0
 ```
 
 See `packages/flutter_universal_testing/README.md` (header + usage) — the widget-test harness that runs the FU-UI-001 responsive matrix with captured overflow exceptions. `flutter_universal_core` is pure Dart: adopt the `Failure`/`Evidence` contracts at your repository boundaries.
@@ -66,7 +71,7 @@ powershell -ExecutionPolicy Bypass -File tools/verify_all.ps1
 ## FAQ
 
 **Q: Is this production-ready?**
-Not yet, honestly: packages are EXPERIMENTAL (path-dependency quality, not published), agents adapters verified for format but not for installed behavior, and the public-repository infrastructure itself is not set up. Everything ships with exact verification status.
+`flutter_universal_core` (`1.0.1`) and `flutter_universal_testing` (`1.1.0`) are published on pub.dev and marked `STABLE`. The four toolkit packages (`0.2.1`) are published as `EXPERIMENTAL`, and agent adapters are format-verified (`EXPERIMENTAL`) until live runtime verification is recorded.
 
 **Q: Does this force an architecture or state-management library?**
 No. FU-ARCH-001 and FU-STATE-001 explicitly forbid library-forcing; the zero-overflow skill preserves existing conventions.
