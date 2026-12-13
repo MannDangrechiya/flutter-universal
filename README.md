@@ -5,79 +5,119 @@
 [![GitHub release](https://img.shields.io/github/v/release/MannDangrechiya/flutter-universal)](https://github.com/MannDangrechiya/flutter-universal/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**An open-source Flutter engineering platform for AI-assisted development and production-quality applications.**
+**Free, open-source tools that help humans and AI coding agents build Flutter apps to a professional standard.**
 
-Flutter Universal combines portable AI-agent skills, reusable Flutter packages, a developer CLI, engineering standards, automated verification, and CI templates.
+It gives you three things that work together or on their own:
 
-> **Current status (v1.0.0, honest):** the platform core is stable — `flutter_universal_core`, `flutter_universal_testing` and the FU-UI-001 standard are SemVer-committed STABLE capabilities with executed evidence (55 package/example tests, verified web and Android builds). The read-only CLI, ten canonical skills and five BETA standards are usable today; agent adapters remain EXPERIMENTAL (format-verified, live agent verification open); 26 capabilities remain PLANNED. Statuses are tracked in [`registry/capabilities.yaml`](registry/capabilities.yaml) — read [`docs/REGISTRY.md`](docs/REGISTRY.md) for what PLANNED/EXPERIMENTAL/BETA/STABLE mean here. Stable core does not mean a guarantee that every project is overflow-free, secure, or performant.
+1. **Two Flutter packages** (on pub.dev) — reliable building blocks plus an automatic responsive-layout test.
+2. **A CLI inspector** — checks any Flutter project and reports what's missing (tests, CI, lint setup).
+3. **10 AI-agent skills** — Markdown rulebooks that make Claude Code, Codex, or Cursor follow your engineering standards instead of guessing.
 
-## Goals
+---
 
-- Work with existing and new Flutter projects without assuming a particular architecture.
-- Keep engineering standards independent of any one AI coding agent.
-- Provide optional, composable Flutter packages and CLI workflows.
-- Turn important standards into repeatable tests and CI checks.
-- Support Android, iOS, web, Windows, macOS, and Linux where the underlying Flutter feature and dependencies support them.
+## 📦 Use the packages (from pub.dev)
+
+**Zero-UI contracts** — normalized error handling and evidence-based verification models:
+
+```yaml
+dependencies:
+  flutter_universal_core: ^1.0.0
+```
+
+**Responsive-layout test harness** — runs your widgets through a fixed matrix of screens (small phone, phone with keyboard, tablet, landscape, large text scaling) and fails the test naming the exact case if anything overflows:
+
+```yaml
+dev_dependencies:
+  flutter_universal_testing: ^1.0.0
+```
+
+Then run `flutter pub get` as usual. Full API and examples: [`flutter_universal_core`](https://pub.dev/packages/flutter_universal_core) · [`flutter_universal_testing`](https://pub.dev/packages/flutter_universal_testing).
+
+## 🔍 Check a project with the CLI
+
+```bash
+git clone https://github.com/MannDangrechiya/flutter-universal.git
+cd flutter-universal/tools/flutter_universal
+dart pub get
+
+dart run bin/main.dart doctor                  # read-only SDK check
+dart run bin/main.dart inspect -p <your-app>   # project report
+dart run bin/main.dart audit -p <your-app>     # audit with recommendations
+```
+
+The CLI never modifies the project it inspects.
+
+## 🤖 Give your AI agent the standards
+
+Canonical skills are plain Markdown — no plugin, no lock-in:
+
+- **Claude Code** — copy a skill folder into `.claude/skills/` (see [`agents/claude/`](agents/claude/README.md))
+- **Codex** — copy the routing block into your `AGENTS.md` (see [`agents/codex/`](agents/codex/README.md))
+- **Cursor** — install the `.mdc` rule (see [`agents/cursor/`](agents/cursor/README.md))
+
+Each adapter documents exactly what was verified and what wasn't, plus update/removal steps.
+
+---
+
+## Current status (v1.0.0 — honest)
+
+| Part | Status |
+|---|---|
+| `flutter_universal_core`, `flutter_universal_testing`, FU-UI-001 standard | **STABLE** — 55 tests executed, web + Android builds verified in CI |
+| CLI and 10 skills | Usable today, format-verified |
+| Agent adapters (Claude Code / Codex / Cursor) | **EXPERIMENTAL** — live in-agent verification still open |
+| iOS / macOS / Linux builds | **NOT YET VERIFIED** — need macOS / Linux machines; packages contain no platform-specific code |
+
+Full evidence: [`docs/audits/`](docs/audits/) · machine-readable status for every capability: [`registry/capabilities.yaml`](registry/capabilities.yaml) (status meanings: [`docs/REGISTRY.md`](docs/REGISTRY.md)).
+
+> Stable core does not mean a guarantee that every project is overflow-free, secure, or performant — it means the contracts, tests, and evidence behind these capabilities are real and repeatable.
+
+## Supported platforms
+
+| Platform | Status | Evidence |
+|---|---|---|
+| Android | ✅ VERIFIED | `flutter build apk --debug` + CI `build-android` job |
+| Web | ✅ VERIFIED | `flutter build web` + CI `build-web` job |
+| Windows | ⚠️ PARTIAL | tests run on Windows; desktop build needs Visual Studio |
+| iOS / macOS | ⛔ Not verified | requires macOS/Xcode |
+| Linux | ⛔ Not verified | requires Linux/WSL |
+
+## Learn more
+
+1. [Getting started](docs/GETTING_STARTED.md) — run the CLI, use the skills/packages
+2. [Architecture](docs/ARCHITECTURE.md)
+3. [Capability registry](registry/capabilities.yaml) + [status semantics](docs/REGISTRY.md)
+4. [Core standards](standards/README.md)
+5. [Skills](skills/README.md)
+6. [Compatibility record](docs/COMPATIBILITY.md) — what was actually executed and where
+7. [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Roadmap](ROADMAP.md)
+
+## Design principles
+
+1. **Inspect before changing** — understand a project's SDK, architecture, and tests first.
+2. **Opt in to mutations** — audit-only by default; changes, commits, pushes, and releases always require explicit approval.
+3. **Evidence over claims** — never claim a test passed without executing it; never mark a capability STABLE just because its documentation exists.
+4. **Composable** — adopt one skill, package, or template without adopting the rest.
+5. **Compatibility is explicit** — tested Flutter/Dart versions, platforms, and dependencies are declared.
+6. **No false universality** — universal guidance is separated from platform-specific implementation.
+7. **Accessibility is functional** — text scaling, semantics, keyboard navigation, contrast, and localization are tested, not promised.
 
 ## Repository map
 
 ```text
 .
-├── .github/                 # issue templates and CI workflows
-├── agents/                  # verified agent adapters (claude/, codex/, cursor/)
-├── docs/                    # architecture, compatibility, audits, getting started
-├── examples/                # verified example apps (adaptive_form)
+├── .github/                 # issue templates, PR template, CI workflows
+├── agents/                  # agent adapters (claude/, codex/, cursor/)
+├── docs/                    # architecture, compatibility, getting started, audits
+├── examples/                # verified example app (adaptive_form)
 ├── packages/                # flutter_universal_core, flutter_universal_testing
 ├── registry/                # machine-readable capability registry
 ├── skills/                  # 10 canonical AI engineering skills
-├── standards/               # normative engineering standards (15 standards)
+├── standards/               # normative engineering standards
 ├── templates/               # analysis_options + responsive test scaffold
-├── tools/                   # flutter-universal CLI + local gate script
-├── CONTRIBUTING.md
-├── LICENSE
-├── ROADMAP.md
-└── SECURITY.md
+└── tools/                   # flutter-universal CLI + verify_all gate script
 ```
-
-## Quick start
-
-1. [Getting started](docs/GETTING_STARTED.md) — run the CLI, use the skills/packages.
-2. [Architecture](docs/ARCHITECTURE.md)
-3. [Capability registry](registry/capabilities.yaml) + [status semantics](docs/REGISTRY.md)
-4. [Core standards](standards/README.md)
-5. [Skills](skills/README.md)
-6. [Compatibility](docs/COMPATIBILITY.md) — what was actually executed and where
-7. [Contribution guide](CONTRIBUTING.md)
-
-## Design principles
-
-1. **Inspect before changing:** understand the host project's SDK, architecture, conventions, tests, and constraints first.
-2. **Opt in to mutations:** audit-only by default; require explicit approval for code changes, dependency upgrades, destructive operations, commits, pushes, and releases.
-3. **Evidence over claims:** report commands, test coverage, platform coverage, and known gaps. Never mark a feature STABLE because its documentation exists; never claim a test passed without executing it.
-4. **Composable:** adopt one skill, package, template, or workflow without adopting the whole platform.
-5. **Compatibility is explicit:** declare tested Flutter/Dart versions, platforms, and dependencies.
-6. **No false universality:** distinguish universal guidance from project- or platform-specific implementation.
-7. **Accessibility is functional:** support text scaling, semantics, keyboard navigation where relevant, contrast, and localization.
-
-## AI-agent compatibility
-
-The canonical skills are plain Markdown with structured metadata. Agent adapters exist for Claude Code, Codex, and Cursor in `agents/`; adapters point to the canonical skill rather than silently forking its engineering rules. Formats were verified against official agent documentation; installed-behavior verification remains open (see `agents/README.md`).
-
-## Supported platforms (v1.0.0 evidence)
-
-| Platform | Status | Evidence |
-|---|---|---|
-| Android | VERIFIED | `flutter build apk --debug` (Phase 18) + CI `build-android` job |
-| Web | VERIFIED | `flutter build web` (Phase 18) + CI `build-web` job |
-| Windows | PARTIALLY VERIFIED | package tests run on Windows host; desktop-target build requires VS Build Tools |
-| iOS | BLOCKED | requires macOS/Xcode; no platform-specific code exists |
-| macOS | BLOCKED | requires macOS/Xcode; no platform-specific code exists |
-| Linux | BLOCKED | no local WSL; CI runs tests on ubuntu but no Linux build job |
-
-The packages contain no platform channels or native code; see
-[`docs/audits/phase-18-cross-platform-verification-report.md`](docs/audits/phase-18-cross-platform-verification-report.md)
-for the full matrix and commands.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Contributions welcome via [CONTRIBUTING.md](CONTRIBUTING.md).
