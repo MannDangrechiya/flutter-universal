@@ -54,9 +54,10 @@ git clone https://github.com/MannDangrechiya/flutter-universal.git
 cd flutter-universal/tools/flutter_universal
 dart pub get
 
-dart run bin/main.dart doctor                  # read-only SDK check
-dart run bin/main.dart inspect -p <your-app>   # project report
-dart run bin/main.dart audit -p <your-app>     # audit with recommendations
+dart run bin/main.dart doctor -p <your-app>   # read-only project & UI audit
+dart run bin/main.dart fix -p <your-app>      # dry-run diff preview (--apply to write)
+dart run bin/main.dart inspect -p <your-app>  # project inventory
+dart run bin/main.dart audit -p <your-app>    # config-only audit with recommendations
 ```
 
 The CLI never modifies the project it inspects.
@@ -77,9 +78,9 @@ Each adapter documents exactly what was verified and what wasn't, plus update/re
 
 | Part | Status |
 |---|---|
-| `flutter_universal_core` 1.0.1, `flutter_universal_testing` 1.1.0, FU-UI-001 standard | **STABLE** — 13 + 12 tests pass locally, example app passes 6/6 viewport cases, web + Android builds verified in CI |
+| `flutter_universal_core` 1.0.1, `flutter_universal_testing` 1.1.0, FU-UI-001 standard | **STABLE** — 16 + 12 tests pass locally, example app passes 6/6 viewport cases, web + Android builds verified in CI |
 | `dart_core_toolkit`, `dart_api_response_kit`, `flutter_glass_ui`, `flutter_book_viewer` | **EXPERIMENTAL** — published at 0.2.1, 160/160 pub points each, 67 + 58 + 22 + 25 tests |
-| CLI and 10 skills | Usable today, 22 CLI tests, format-verified |
+| CLI and 10 skills | Usable today, 29 CLI tests, format-verified |
 | Agent adapters (Claude Code / Codex / Cursor) | **EXPERIMENTAL** — live in-agent verification still open |
 | iOS / macOS / Linux builds | **NOT YET VERIFIED** — need macOS / Linux machines; packages contain no platform-specific code |
 

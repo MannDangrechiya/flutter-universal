@@ -9,7 +9,7 @@ Zero-UI reusable primitives for the Flutter Universal platform. **Pure Dart** �
 
 - **`Failure` / `FailureSource`** — normalized failure contract per FU-NET-001. Repositories convert transport/parse/domain errors into `Failure`s; UI code never branches on raw HTTP codes.
 - **`Evidence` / `VerificationState`** — the four-state verification semantics (`passed`, `failed`, `skipped`, `notApplicable`) enforced structurally; skipped/not-applicable records require a stated reason.
-- **`AuditReport`, `Finding`, `Severity`, `UnknownFact`** — audit-report models per FU-CORE-001; findings must carry evidence locations, unknowns are first-class.
+- **`AuditReport`, `Finding`, `FindingConfidence`, `Severity`, `UnknownFact`** — audit-report models per FU-CORE-001; findings carry evidence locations and `confirmed` vs `potential_risk` confidence, unknowns are first-class.
 
 ## Usage
 
@@ -42,7 +42,7 @@ final evidence = Evidence.passed(
 |---|---|
 | `Failure`, `FailureSource` | domain error contract (FU-NET-001) |
 | `Evidence`, `VerificationState` | verification reporting (FU-TEST-001) |
-| `AuditReport`, `Finding`, `Severity`, `UnknownFact` | audit models (FU-CORE-001) |
+| `AuditReport`, `Finding`, `FindingConfidence`, `Severity`, `UnknownFact` | audit models (FU-CORE-001) |
 
 ## Compatibility
 
@@ -54,7 +54,7 @@ final evidence = Evidence.passed(
 
 - No Flutter-specific types (by design — see `flutter_universal_testing` for widget-side harnesses).
 - `Failure.code` has no fixed registry yet; adopters define their own stable codes.
-- No JSON serialization helpers yet; add your own mapping at the boundary.
+- `AuditReport.toJson()`, `FindingJson.toJson()`, and `EvidenceJson.toJson()` provide JSON serialization for reports; `Failure` JSON mapping is left to adopters at the boundary.
 
 ## Verification
 
