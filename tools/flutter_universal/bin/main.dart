@@ -20,6 +20,7 @@ Future<void> main(List<String> arguments) async {
     final command = results.rest.isEmpty ? null : results.rest.first;
     if (!const {
       'doctor',
+      'fix',
       'inspect',
       'audit',
       'report',
@@ -33,7 +34,10 @@ Future<void> main(List<String> arguments) async {
 
     switch (command) {
       case 'doctor':
-        await _doctor();
+        exitCode = await _doctor(results, _projectDir(results));
+        break;
+      case 'fix':
+        exitCode = await _fix(results, _projectDir(results));
         break;
       case 'inspect':
         exitCode = _inspect(results, _projectDir(results));
@@ -94,6 +98,42 @@ ArgParser _buildParser() => ArgParser()
     help: "Write the JSON report to this file — the CLI's only write path.",
   )
   ..addOption(
+    'category',
+    allowed: const ['all', 'env', 'responsive', 'a11y', 'forms', 'testing'],
+    defaultsTo: 'all',
+    help: 'Filter doctor findings by category (default: all).',
+  )
+  ..addFlag(
+    'no-env',
+    negatable: false,
+    help: 'With doctor: skip flutter/dart --version subprocess probes.',
+  )
+  ..addMultiOption(
+    'rule',
+    help: 'With fix: restrict patches to specific rule IDs (e.g. FU-FORM-002).',
+  )
+  ..addFlag(
+    'apply',
+    negatable: false,
+    help:
+        'With fix: apply planned patches (default is read-only diff preview).',
+  )
+  ..addFlag(
+    'no-backup',
+    negatable: false,
+    help: 'With fix --apply: skip creating .flutter_universal_backup.',
+  )
+  ..addFlag(
+    'revert',
+    negatable: false,
+    help: 'With fix: restore files from .flutter_universal_backup.',
+  )
+  ..addFlag(
+    'verify',
+    negatable: false,
+    help: 'With fix --apply: run dart format, dart analyze, and tests.',
+  )
+  ..addOption(
     'root',
     help: 'Skills root directory for skills (default: repo ../../skills).',
   )
@@ -107,28 +147,135 @@ ArgParser _buildParser() => ArgParser()
     help: 'Skills root to also validate (validate command).',
   );
 
-Future<void> _doctor() async {
-  final flutter = await _run(['flutter', '--version', '--machine']);
-  final dart = await _run(['dart', '--version']);
-  stdout
-    ..writeln('Flutter Universal doctor')
-    ..writeln('========================');
-  if (flutter != null) {
-    final v = _jsonField(flutter, 'frameworkVersion') ?? '(unparsable)';
-    final dartSdk = _jsonField(flutter, 'dartSdkVersion') ?? '(unknown)';
-    final channel = _jsonField(flutter, 'channel') ?? '(unknown)';
-    stdout.writeln('flutter: $v (channel $channel, dart $dartSdk)');
+Future<int> _doctor(ArgResults results, Directory dir) async {
+  final skipEnv = results['no-env'] as bool;
+  DoctorEnvironment env;
+  if (skipEnv) {
+    env = const DoctorEnvironment(skipped: true);
   } else {
-    stdout.writeln('flutter: not found (or --version failed)');
+    final flutter = await _run(['flutter', '--version', '--machine']);
+    final dart = await _run(['dart', '--version']);
+    String? flutterSummary;
+    if (flutter != null) {
+      final v = _jsonField(flutter, 'frameworkVersion') ?? '(unparsable)';
+      final dartSdk = _jsonField(flutter, 'dartSdkVersion') ?? '(unknown)';
+      final channel = _jsonField(flutter, 'channel') ?? '(unknown)';
+      flutterSummary = '$v (channel $channel, dart $dartSdk)';
+    }
+    final dartSummary =
+        dart == null ? null : (dart.trim().split('\n').last).trim();
+    env = DoctorEnvironment(
+      flutterSummary: flutterSummary,
+      dartSummary: dartSummary,
+    );
   }
-  stdout.writeln(
-    dart == null
-        ? 'dart: not found'
-        : 'dart: ${(dart.trim().split('\n').last).trim()}',
-  );
-  stdout
-    ..writeln()
-    ..writeln('All doctor checks are read-only.');
+
+  final category = DoctorCategory.parse(results['category'] as String);
+  final report = DoctorRunner.run(dir, category: category, env: env);
+  final wantJson =
+      results['format'] == 'json' || (results['out'] as String?) != null;
+
+  if (wantJson) {
+    final encoded = const JsonEncoder.withIndent('  ').convert(report.toJson());
+    final out = results['out'] as String?;
+    if (out != null) {
+      File(out).writeAsStringSync('$encoded\n');
+      stderr.writeln('report written to $out (the only file the CLI wrote)');
+    } else {
+      stdout.writeln(encoded);
+    }
+  } else {
+    stdout.write(renderDoctorText(report, env: env));
+  }
+  return 0;
+}
+
+Future<int> _fix(ArgResults results, Directory dir) async {
+  if (results['revert'] as bool) {
+    final reverted = FixEngine.revert(dir);
+    if (reverted.isEmpty) {
+      stdout.writeln('No .flutter_universal_backup found to revert.');
+      return 0;
+    }
+    stdout.writeln('Reverted ${reverted.length} file(s):');
+    for (final path in reverted) {
+      stdout.writeln('  - $path');
+    }
+    return 0;
+  }
+
+  final rawRules = results['rule'] as List<String>;
+  final ruleIds = rawRules.isEmpty ? null : rawRules.toSet();
+  final patches = FixEngine.plan(dir, ruleIds: ruleIds);
+
+  if (patches.isEmpty) {
+    stdout.writeln('No automatic patches planned for ${dir.path}.');
+    return 0;
+  }
+
+  final apply = results['apply'] as bool;
+  if (!apply) {
+    stdout.writeln(
+      'Flutter Universal fix preview (${patches.length} patch(es), dry-run):',
+    );
+    for (final p in patches) {
+      stdout.writeln();
+      stdout.write(p.renderDiff());
+    }
+    stdout
+      ..writeln()
+      ..writeln('No files were modified. Pass --apply to write these patches.');
+    return 0;
+  }
+
+  final backup = !(results['no-backup'] as bool);
+  final applied = FixEngine.applyPatches(dir, patches, backup: backup);
+  stdout.writeln('Applied ${applied.appliedPaths.length} patch(es):');
+  for (final path in applied.appliedPaths) {
+    stdout.writeln('  - $path');
+  }
+  if (applied.backupDir != null) {
+    stdout.writeln(
+      'Backup saved in ${applied.backupDir} (run `fix --revert` to undo).',
+    );
+  }
+
+  if (results['verify'] as bool) {
+    final ok = await _runPostFixVerification(dir);
+    if (!ok) return 1;
+  }
+  return 0;
+}
+
+Future<bool> _runPostFixVerification(Directory dir) async {
+  final facts = inspectProject(dir);
+  final isFlutter = facts.dependencies.contains('flutter');
+  final steps = <List<String>>[
+    ['dart', 'format', '--output=none', '--set-exit-if-changed', '.'],
+    [isFlutter ? 'flutter' : 'dart', 'analyze'],
+    if (facts.testFileCount > 0) [isFlutter ? 'flutter' : 'dart', 'test'],
+  ];
+
+  for (final cmd in steps) {
+    stdout.writeln('Running verification: ${cmd.join(' ')}');
+    final result = await Process.run(
+      cmd.first,
+      cmd.sublist(1),
+      workingDirectory: dir.path,
+      runInShell: true,
+      stdoutEncoding: utf8,
+      stderrEncoding: utf8,
+    );
+    if (result.exitCode != 0) {
+      stderr
+        ..writeln('Verification failed: ${cmd.join(' ')}')
+        ..writeln(result.stdout)
+        ..writeln(result.stderr);
+      return false;
+    }
+  }
+  stdout.writeln('Post-fix verification passed.');
+  return true;
 }
 
 /// Runs a subprocess and returns stdout, or null when unavailable/failed.

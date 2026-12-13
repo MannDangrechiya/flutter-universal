@@ -39,7 +39,7 @@ This roadmap is directional, not a promise of delivery dates. Each milestone mus
 - [x] Project inventory and SDK detection
 - [x] Read-only audit report
 - [x] Skill recommendation based on detected project characteristics
-- [ ] Explicitly approved fix planning
+- [x] Explicitly approved fix planning
 - [x] Machine-readable JSON report
 
 **Exit criteria:** CLI defaults to read-only, has tests, handles unknown project configurations safely, and never silently edits files.

@@ -2,6 +2,14 @@
 
 All notable changes to Flutter Universal are documented here.
 
+## [1.1.0] - 2026-12-13
+
+### Added
+- `flutter_universal doctor`: read-only project auditor combining SDK checks, `ProjectFacts` inventory, and static Dart source scanning across Responsive UI (`FU-RESP-001..003`), Accessibility (`FU-A11Y-001..004`), Forms & Keyboard (`FU-FORM-001..004`), and Testing (`FU-TEST-001..002`).
+- Confidence classification (`FindingConfidence.confirmed` vs `FindingConfidence.potentialRisk`), `ruleId`, `category`, `skill`, and `evidenceSnippet` on `flutter_universal_core`'s `Finding` (with additive `schemaVersion: '1.1.0'` on `AuditReport`).
+- `flutter_universal fix`: dry-run unified diff previewer (`--apply` opt-in, `.flutter_universal_backup/` + `--revert`, `--verify` post-apply format/analyze/test runner) with deterministic patches (`FU-A11Y-001`, `FU-FORM-002`) and test/CI scaffolding (`FU-TEST-002`, `FU-ENV-003`).
+- `docs/V1_1_0_PROPOSAL.md`: architecture, command design, rules, security boundaries, and acceptance criteria.
+
 ## [0.2.0 ecosystem packages] - 2026-12-13
 
 Published to pub.dev on 2026-12-13: `dart_core_toolkit`, `dart_api_response_kit`,

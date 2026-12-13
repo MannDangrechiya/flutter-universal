@@ -10,6 +10,22 @@ import 'evidence.dart';
 /// Severity ladder for audit findings.
 enum Severity { blocker, major, minor, info }
 
+/// Confidence classification for static audit findings.
+///
+/// Static inspection cannot prove every runtime UI issue; this enum
+/// distinguishes deterministic findings from heuristic risks.
+enum FindingConfidence {
+  /// Deterministically established from configuration or AST structure.
+  confirmed,
+
+  /// Heuristic risk that depends on runtime constraints or data length.
+  potentialRisk;
+
+  /// Stable wire-format identifier used in JSON reports.
+  String get wireName =>
+      this == FindingConfidence.confirmed ? 'confirmed' : 'potential_risk';
+}
+
 /// Capability status vocabulary (mirrors registry/capabilities.yaml).
 enum CapabilityStatus { planned, experimental, beta, stable, deprecated }
 
@@ -22,6 +38,11 @@ class Finding {
     required this.evidenceLocation,
     required this.impact,
     this.recommendation,
+    this.ruleId,
+    this.category,
+    this.confidence = FindingConfidence.confirmed,
+    this.skill,
+    this.evidenceSnippet,
   });
 
   /// One-line title, stable enough to cite.
@@ -39,6 +60,21 @@ class Finding {
 
   /// Suggested fix, phrased as a recommendation. The CLI never applies it.
   final String? recommendation;
+
+  /// Optional stable rule identifier (e.g. `FU-RESP-001`).
+  final String? ruleId;
+
+  /// Optional finding category (e.g. `responsive`, `a11y`, `forms`, `testing`).
+  final String? category;
+
+  /// Whether this finding is deterministically confirmed or a potential risk.
+  final FindingConfidence confidence;
+
+  /// Optional canonical skill name for remediation guidance.
+  final String? skill;
+
+  /// Optional short single-line code or config excerpt.
+  final String? evidenceSnippet;
 
   @override
   String toString() => '[$severity] $title ($evidenceLocation): $impact';
@@ -69,6 +105,7 @@ class AuditReport {
     required this.findings,
     required this.evidence,
     this.generatedAtEpochMs,
+    this.schemaVersion,
   });
 
   /// Name as observed from pubspec (or the directory when unparseable).
@@ -91,6 +128,9 @@ class AuditReport {
   /// chooses to include it (tests may omit it for determinism).
   final int? generatedAtEpochMs;
 
+  /// Optional schema version tag (e.g. `1.1.0` for doctor reports).
+  final String? schemaVersion;
+
   /// Findings sorted blocker-first.
   List<Finding> findingsBySeverity() => [...findings]..sort(
       (a, b) => a.severity.index.compareTo(b.severity.index),
@@ -98,6 +138,7 @@ class AuditReport {
 
   /// JSON representation for the CLI's `--format json` output.
   Map<String, Object?> toJson() => {
+        if (schemaVersion != null) 'schemaVersion': schemaVersion,
         'projectName': projectName,
         'facts': facts,
         'generatedAtEpochMs': generatedAtEpochMs,
@@ -115,9 +156,14 @@ extension FindingJson on Finding {
   Map<String, Object?> toJson() => {
         'title': title,
         'severity': severity.name,
+        'confidence': confidence.wireName,
         'evidenceLocation': evidenceLocation,
         'impact': impact,
         if (recommendation != null) 'recommendation': recommendation,
+        if (ruleId != null) 'ruleId': ruleId,
+        if (category != null) 'category': category,
+        if (skill != null) 'skill': skill,
+        if (evidenceSnippet != null) 'evidenceSnippet': evidenceSnippet,
       };
 }
 
