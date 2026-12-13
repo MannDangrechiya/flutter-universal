@@ -1,5 +1,8 @@
 # flutter_universal_core
 
+[![pub.dev](https://img.shields.io/pub/v/flutter_universal_core.svg)](https://pub.dev/packages/flutter_universal_core)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Zero-UI reusable primitives for the Flutter Universal platform. **Pure Dart** — no Flutter dependency — so the CLI, packages, and agent tooling can share one vocabulary.
 
 ## What's inside
@@ -66,14 +69,17 @@ Latest executed results are recorded in `docs/audits/` phase reports.
 
 ## Installation
 
-Not yet on pub.dev. Use a path or git dependency:
+```yaml
+dependencies:
+  flutter_universal_core: ^1.0.0
+```
+
+Published on pub.dev: https://pub.dev/packages/flutter_universal_core
+
+Or as a path dependency from a local clone:
 
 ```yaml
 dependencies:
   flutter_universal_core:
     path: ../flutter-universal/packages/flutter_universal_core
-    # or, after this repository is cloned beside your project:
-    # git:
-    #   url: https://github.com/MannDangrechiya/flutter-universal.git
-    #   path: packages/flutter_universal_core
 ```

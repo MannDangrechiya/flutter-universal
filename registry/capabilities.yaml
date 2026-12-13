@@ -576,7 +576,7 @@ capabilities:
     depends_on: [FU-TEST-001]
     platforms: [android, ios, web, windows, macos, linux]
     min_tested_sdk: ">=3.6 <4.0.0"
-    install: packages/flutter_universal_core (path dependency until published; publishing requires explicit authorization).
+    install: 'flutter pub add flutter_universal_core - published on pub.dev: https://pub.dev/packages/flutter_universal_core.'
     verify: cd packages/flutter_universal_core && dart format --set-exit-if-changed . && dart analyze && dart test
     evidence: docs/audits/phase-18-cross-platform-verification-report.md (builds), docs/audits/phase-19-stable-release-readiness-report.md (release review).
     limitations: Pure Dart; no Flutter tests.
@@ -592,7 +592,7 @@ capabilities:
     depends_on: [FU-UI-001, FU-TEST-001]
     platforms: [android, ios, web, windows, macos, linux]  # widget tests run anywhere flutter test runs
     min_tested_sdk: ">=3.6 <4.0.0"
-    install: packages/flutter_universal_testing (path dependency).
+    install: 'flutter pub add dev:flutter_universal_testing - published on pub.dev: https://pub.dev/packages/flutter_universal_testing.'
     verify: cd packages/flutter_universal_testing && flutter analyze && flutter test
     evidence: docs/audits/phase-18-cross-platform-verification-report.md (builds, matrix sweeps), docs/audits/phase-19-stable-release-readiness-report.md (release review).
     limitations: Simulates insets/scales in the tester; real-device confirmation still required for full claims.

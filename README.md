@@ -1,5 +1,10 @@
 # Flutter Universal
 
+[![pub.dev — core](https://img.shields.io/pub/v/flutter_universal_core.svg)](https://pub.dev/packages/flutter_universal_core)
+[![pub.dev — testing](https://img.shields.io/pub/v/flutter_universal_testing.svg)](https://pub.dev/packages/flutter_universal_testing)
+[![GitHub release](https://img.shields.io/github/v/release/MannDangrechiya/flutter-universal)](https://github.com/MannDangrechiya/flutter-universal/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **An open-source Flutter engineering platform for AI-assisted development and production-quality applications.**
 
 Flutter Universal combines portable AI-agent skills, reusable Flutter packages, a developer CLI, engineering standards, automated verification, and CI templates.
