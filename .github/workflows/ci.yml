@@ -89,7 +89,15 @@ jobs:
           channel: stable
       - run: flutter --version
       - name: Generate ephemeral web scaffolding (not committed)
-        run: cd examples/adaptive_form && flutter create --platforms=web .
+        run: |
+          cd examples/adaptive_form
+          flutter create --platforms=web --project-name adaptive_form .
+          cat > lib/main.dart <<'DART'
+          import 'package:adaptive_form/adaptive_form.dart';
+          import 'package:flutter/material.dart';
+
+          void main() => runApp(const MaterialApp(home: AdaptiveLoginForm()));
+          DART
       - run: cd examples/adaptive_form && flutter pub get
       - run: cd examples/adaptive_form && flutter build web
 
@@ -107,6 +115,14 @@ jobs:
         with:
           channel: stable
       - name: Generate ephemeral android scaffolding (not committed)
-        run: cd examples/adaptive_form && flutter create --platforms=android .
+        run: |
+          cd examples/adaptive_form
+          flutter create --platforms=android --project-name adaptive_form .
+          cat > lib/main.dart <<'DART'
+          import 'package:adaptive_form/adaptive_form.dart';
+          import 'package:flutter/material.dart';
+
+          void main() => runApp(const MaterialApp(home: AdaptiveLoginForm()));
+          DART
       - run: cd examples/adaptive_form && flutter pub get
       - run: cd examples/adaptive_form && flutter build apk --debug
