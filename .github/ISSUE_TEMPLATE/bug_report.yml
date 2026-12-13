@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a problem with Flutter Universal packages, CLI, skills, or standards.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please do not include
+        credentials, tokens, or private data.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - flutter_universal_core
+        - flutter_universal_testing
+        - CLI (flutter_universal)
+        - Skills / standards
+        - Agent adapters (Claude Code / Codex / Cursor)
+        - Example app
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the exact command you ran and the actual output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Flutter / Dart version
+      placeholder: "Flutter 3.50.1 / Dart 3.14.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Android, iOS, Web, Windows, macOS, Linux, Not platform-specific]
+    validations:
+      required: true

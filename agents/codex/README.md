@@ -19,3 +19,12 @@ Status: **NOT VERIFIED** (no live Codex instance driven in this environment).
    - Expected: Codex opens `skills/flutter-discovery-audit/SKILL.md`, inspects `pubspec.yaml`/tests read-only, and outputs findings without modifying files.
 4. **Approval gate check**: Verify Codex asks for explicit approval before making code or dependency edits.
 5. **Pass criteria**: All 4 steps succeed in a live Codex session; record the Codex CLI/app version and date in `agents/README.md` before promoting `FU-AI-002`.
+
+## Update / removal
+
+- **Update**: re-copy `agents/codex/AGENTS.md` to your project root and re-apply
+  your path adjustments (step 3 of Install). If you merged the routing section
+  into an existing `AGENTS.md`, re-merge manually.
+- **Removal**: delete the routing section from your project's `AGENTS.md`
+  (or the file itself if this adapter is its only content). The referenced
+  `flutter-universal/` checkout is a plain folder and can be deleted freely.

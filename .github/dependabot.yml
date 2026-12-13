@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "pub"
+    directory: "/packages/flutter_universal_core"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "pub"
+    directory: "/packages/flutter_universal_testing"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "pub"
+    directory: "/examples/adaptive_form"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "pub"
+    directory: "/tools/flutter_universal"
+    schedule:
+      interval: "monthly"

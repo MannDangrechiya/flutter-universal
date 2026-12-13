@@ -63,3 +63,17 @@ dart test
 ```
 
 Latest executed results are recorded in `docs/audits/` phase reports.
+
+## Installation
+
+Not yet on pub.dev. Use a path or git dependency:
+
+```yaml
+dependencies:
+  flutter_universal_core:
+    path: ../flutter-universal/packages/flutter_universal_core
+    # or, after this repository is cloned beside your project:
+    # git:
+    #   url: https://github.com/MannDangrechiya/flutter-universal.git
+    #   path: packages/flutter_universal_core
+```

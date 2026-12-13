@@ -24,3 +24,10 @@ Status: **NOT VERIFIED** (no live Cursor instance driven in this environment).
    - Expected: Cursor resolves and reads `flutter-universal/skills/flutter-zero-overflow-ui/SKILL.md` rather than improvising rules.
 4. **Approval gate check**: Verify the agent runs a read-only audit first and requests explicit approval before modifying files.
 5. **Pass criteria**: All 4 steps succeed in a live Cursor workspace; record the Cursor version and date in `agents/README.md` before promoting `FU-AI-002`.
+
+## Update / removal
+
+- **Update**: re-copy `agents/cursor/flutter-universal-routing.mdc` into
+  `.cursor/rules/` (overwrite) and re-apply your path adjustment.
+- **Removal**: delete `.cursor/rules/flutter-universal-routing.mdc`. No other
+  Cursor state is created by this adapter.

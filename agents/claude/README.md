@@ -45,3 +45,10 @@ Status: **NOT VERIFIED** (no live Claude Code instance driven in this environmen
    - Expected: The agent reads `SKILL.md`, inspects `lib/` and `test/`, and produces a read-only audit report **without** modifying files first.
 4. **Approval gate check**: Verify the agent asks for explicit approval before editing any `.dart` files or running mutating commands.
 5. **Pass criteria**: All 4 steps succeed without editing `SKILL.md` or bypassing approval gates; record the Claude Code version and date in `agents/README.md` before promoting `FU-AI-002`.
+
+## Update / removal
+
+- **Update**: re-copy the changed skill folders from this repository into
+  `.claude/skills/` (overwrite). Skills are single-file; no other state exists.
+- **Removal**: delete `.claude/skills/<skill-name>/`. Nothing else is created
+  by this adapter — no hooks, no settings changes.

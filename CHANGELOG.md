@@ -7,7 +7,9 @@ All notable changes to Flutter Universal are documented here.
 ### Added
 - First stable release of the platform core: `flutter_universal_core` 1.0.0 and `flutter_universal_testing` 1.0.0 are SemVer-committed STABLE packages with in-package LICENSE files and real repository metadata.
 - FU-UI-001 (responsive layout & overflow resilience) promoted to STABLE on executed evidence.
-- CI: additive `build-web` and `build-android` jobs (ephemeral platform scaffolding, no deploy steps).
+- CI: additive `build-web` and `build-android` jobs (ephemeral platform scaffolding, no deploy steps); all third-party actions pinned to commit SHAs; minimal `permissions: contents: read`; Flutter version pinned to the verified 3.50.1.
+- Community files: structured issue templates, pull-request template, CODEOWNERS, Dependabot config (GitHub Actions + pub ecosystems).
+- Adapter READMEs: update/removal procedures; package READMEs: installation sections.
 - `docs/MIGRATION.md`, `docs/PUBLISHING_CHECKLIST.md`, README supported-platforms matrix.
 
 ### Changed

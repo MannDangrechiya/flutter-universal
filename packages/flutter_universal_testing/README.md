@@ -60,3 +60,17 @@ cd packages/flutter_universal_testing
 flutter analyze
 flutter test
 ```
+
+## Installation
+
+Not yet on pub.dev. Use a path or git dependency:
+
+```yaml
+dev_dependencies:
+  flutter_universal_testing:
+    path: ../flutter-universal/packages/flutter_universal_testing
+    # or, after this repository is cloned beside your project:
+    # git:
+    #   url: https://github.com/MannDangrechiya/flutter-universal.git
+    #   path: packages/flutter_universal_testing
+```
