@@ -29,3 +29,4 @@ Thumbs.db
 # Pub lockfiles for pure libraries (apps should commit theirs)
 packages/*/pubspec.lock
 tools/*/pubspec.lock
+packages/*/example/pubspec.lock

@@ -647,3 +647,68 @@ capabilities:
     evidence: docs/audits/
     limitations: None yet.
     related: []
+
+  # Ecosystem packages (Phase 22 consolidation, 2026-12-13)
+  - id: FU-PKG-004
+    name: dart_core_toolkit
+    description: Zero-dependency Dart core toolkit - Result/Success/Failure types with guard helpers, AppException hierarchy, Money value objects, phone validation, structured logging.
+    version: 0.2.0
+    category: package
+    status: EXPERIMENTAL
+    criteria: Zero-empty-package rule satisfied - API pre-existed on pub.dev (0.1.0); upgraded in-repo with src-split, doc comments and 67 passing tests; analyzer-clean. Limitation - not yet consumed by a production app; pure Dart.
+    depends_on: [FU-NET-002]
+    platforms: [n/a]
+    min_tested_sdk: ">=3.6 <4.0.0"
+    install: 'dart pub add dart_core_toolkit - published on pub.dev: https://pub.dev/packages/dart_core_toolkit.'
+    verify: cd packages/dart_core_toolkit && dart analyze && dart test
+    evidence: docs/audits/phase-22-ecosystem-consolidation-report.md (67 tests).
+    limitations: Pre-1.0 API; no published integration example yet.
+    related: [FU-PKG-001, FU-PKG-005]
+
+  - id: FU-PKG-005
+    name: dart_api_response_kit
+    description: Networking abstractions - ApiResponse envelope with HTTP semantics, ApiException with status-class helpers, PagedResult, exponential-backoff RetryPolicy with injectable sleep.
+    version: 0.2.0
+    category: package
+    status: EXPERIMENTAL
+    criteria: Zero-empty-package rule satisfied - API pre-existed on pub.dev (0.1.0); upgraded in-repo with src-split, doc comments and 58 passing tests; analyzer-clean. Limitation - transport layer not exercised against a live server; pure Dart.
+    depends_on: [FU-NET-001]
+    platforms: [n/a]
+    min_tested_sdk: ">=3.6 <4.0.0"
+    install: 'dart pub add dart_api_response_kit - published on pub.dev: https://pub.dev/packages/dart_api_response_kit.'
+    verify: cd packages/dart_api_response_kit && dart analyze && dart test
+    evidence: docs/audits/phase-22-ecosystem-consolidation-report.md (58 tests).
+    limitations: Pre-1.0 API; complements FU-PKG-001 Failure contract (envelope vs normalized failure) - no automatic integration.
+    related: [FU-PKG-001, FU-PKG-004]
+
+  - id: FU-UI-003
+    name: flutter_glass_ui
+    description: Glassmorphic Flutter components - frosted GlassButton/GlassCard, WindowSize breakpoint classification, PressableScale feedback, overflow-safe StatusBadge with semantics.
+    version: 0.2.0
+    category: ui
+    status: EXPERIMENTAL
+    criteria: Zero-empty-package rule satisfied - pre-existed on pub.dev (0.1.0); upgraded in-repo with 22 widget tests including large-text-scale overflow checks and semantics-label replacement; analyzer-clean. Limitation - glass effect not visually verified on all target platforms.
+    depends_on: [FU-UI-001]
+    platforms: [android, ios, web, windows, macos, linux]
+    min_tested_sdk: ">=3.6 <4.0.0"
+    install: 'flutter pub add flutter_glass_ui - published on pub.dev: https://pub.dev/packages/flutter_glass_ui.'
+    verify: cd packages/flutter_glass_ui && flutter analyze && flutter test
+    evidence: docs/audits/phase-22-ecosystem-consolidation-report.md.
+    limitations: Pre-1.0 API; BackdropFilter performance on low-end devices not profiled.
+    related: [FU-UI-001, FU-UI-002]
+
+  - id: FU-UI-004
+    name: flutter_book_viewer
+    description: Photo-book Flutter widgets - swipeable BookFlipViewer with two-page spreads, normalized CollageSlot/CollageGrid with templates, PageIndicator.
+    version: 0.2.0
+    category: ui
+    status: EXPERIMENTAL
+    criteria: Zero-empty-package rule satisfied - pre-existed on pub.dev (0.1.0); upgraded in-repo with 25 widget tests (page changes, spreads, collage positioning, slot bounds, page indicator); analyzer-clean. Limitation - no real page-flip animation yet (PageView-based).
+    depends_on: [FU-UI-001]
+    platforms: [android, ios, web, windows, macos, linux]
+    min_tested_sdk: ">=3.6 <4.0.0"
+    install: 'flutter pub add flutter_book_viewer - published on pub.dev: https://pub.dev/packages/flutter_book_viewer.'
+    verify: cd packages/flutter_book_viewer && flutter analyze && flutter test
+    evidence: docs/audits/phase-22-ecosystem-consolidation-report.md.
+    limitations: Pre-1.0 API; spread mode assumes horizontal orientation for two-page display.
+    related: [FU-UI-001]

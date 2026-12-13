@@ -3,7 +3,7 @@ description: >-
   Widget-test harnesses for the Flutter Universal responsive matrix
   (FU-UI-001): viewport cases with text scaling, keyboard insets, safe-area
   padding, and automatic layout-exception capture.
-version: 1.0.0
+version: 1.1.0
 repository: https://github.com/MannDangrechiya/flutter-universal
 issue_tracker: https://github.com/MannDangrechiya/flutter-universal/issues
 homepage: https://github.com/MannDangrechiya/flutter-universal

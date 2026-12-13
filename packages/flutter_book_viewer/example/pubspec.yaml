@@ -1,0 +1,13 @@
+name: flutter_book_viewer_example
+description: Runnable example for flutter_book_viewer.
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_book_viewer:
+    path: ../

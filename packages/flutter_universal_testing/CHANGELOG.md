@@ -2,6 +2,11 @@
 
 All notable changes to `flutter_universal_testing` are documented here. Format based on Keep a Changelog; package follows SemVer. Statuses stay honest: scope of the 1.0.0 stability claim is the documented API surface (`ViewportCase`, `pumpViewportCase`, `viewportHookKey`).
 
+## [1.1.0] - 2026-12-13
+
+### Added
+- New default matrix case `a11y-320x568@2.0x`: the extreme small-screen + 200% text-scale combination (the layout-bug class that normal widget tests miss). Consumers running the default matrix will now execute 6 cases; a failure here means a genuine overflow, not a harness issue.
+
 ## [1.0.0] - 2026-12-11
 
 ### Added
@@ -13,6 +18,6 @@ All notable changes to `flutter_universal_testing` are documented here. Format b
 ## [0.1.0] - Unreleased
 
 ### Added
-- `ViewportCase` — configurable test viewport (logical size, dpr, text scale, keyboard insets, safe-area padding) with the FU-UI-001 minimum matrix bundled.
-- `pumpViewportCase` — harness that pumps a widget under the case's MediaQuery, exercises it, and fails with the case label on any captured layout exception (nothing swallowed).
+- `ViewportCase`: configurable test viewport (logical size, dpr, text scale, keyboard insets, safe-area padding) with the FU-UI-001 minimum matrix bundled.
+- `pumpViewportCase`: harness that pumps a widget under the case's MediaQuery, exercises it, and fails with the case label on any captured layout exception (nothing swallowed).
 - 11 widget tests proving: the matrix cases, keyboard-inset simulation reaching the tree, text-scale application, overflow capture with attribution, and non-blanket behavior (a 400-px child legitimately fits in landscape).

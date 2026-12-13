@@ -66,6 +66,11 @@ class ViewportCase {
       logicalSize: Size(393, 852),
       textScale: 1.8,
     ),
+    ViewportCase(
+      name: 'a11y-320x568@2.0x',
+      logicalSize: Size(320, 568),
+      textScale: 2.0,
+    ),
   ];
 
   @override

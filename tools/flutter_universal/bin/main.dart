@@ -40,11 +40,15 @@ Future<void> main(List<String> arguments) async {
         break;
       case 'audit':
       case 'report':
-        exitCode = await _auditOrReport(
-          results,
-          _projectDir(results),
-          json: command == 'report',
-        );
+        if (command == 'audit' && results['workspace'] as bool) {
+          exitCode = _workspaceAudit(_projectDir(results));
+        } else {
+          exitCode = await _auditOrReport(
+            results,
+            _projectDir(results),
+            json: command == 'report',
+          );
+        }
         break;
       case 'skills':
         exitCode = _skills(results);
@@ -72,6 +76,12 @@ ArgParser _buildParser() => ArgParser()
     'project',
     abbr: 'p',
     help: 'Project directory for inspect/audit/report (default: current).',
+  )
+  ..addFlag(
+    'workspace',
+    negatable: false,
+    help: 'With audit: walk -p recursively, audit every package found, and '
+        'print one aggregate report (monorepo support).',
   )
   ..addOption(
     'format',
@@ -337,4 +347,61 @@ Directory _projectDir(ArgResults results) {
 class CliInputError implements Exception {
   const CliInputError(this.message);
   final String message;
+}
+
+/// Walks [root] for nested pubspec.yaml files (monorepo support), audits each
+/// package, and prints one aggregate summary. Read-only; runs no test suites.
+int _workspaceAudit(Directory root) {
+  final excluded = {'build', '.dart_tool', '.git', '.idea', 'node_modules'};
+  final pubspecs = <File>[];
+  void walk(Directory dir, int depth) {
+    if (depth > 6) return;
+    for (final entity in dir.listSync(followLinks: false)) {
+      final name = entity.path.split(Platform.pathSeparator).last;
+      if (entity is Directory) {
+        if (excluded.contains(name) || name.startsWith('.')) continue;
+        walk(entity, depth + 1);
+      } else if (entity is File && name == 'pubspec.yaml') {
+        pubspecs.add(entity);
+      }
+    }
+  }
+
+  walk(root, 0);
+  if (pubspecs.isEmpty) {
+    stderr.writeln('workspace audit: no pubspec.yaml found under ${root.path}');
+    return 66;
+  }
+  pubspecs.sort((a, b) => a.path.compareTo(b.path));
+
+  stdout.writeln(
+      'Flutter Universal workspace audit — ${pubspecs.length} package(s)');
+  stdout.writeln('=' * 74);
+  stdout.writeln();
+  stdout.writeln(
+      '${'PACKAGE'.padRight(30)}${'FINDINGS'.padRight(10)}${'WORST'.padRight(9)}TOP RECOMMENDATION');
+  var blockers = 0;
+  for (final file in pubspecs) {
+    final dir = file.parent;
+    final facts = inspectProject(dir);
+    final name = facts.projectName;
+    final findings = AuditEngine().audit(facts);
+    final worst = findings.isEmpty
+        ? 'clean'
+        : Severity.values
+            .firstWhere((s) => findings.any((f) => f.severity == s))
+            .name;
+    if (worst == 'blocker') blockers++;
+    final top = findings.isEmpty
+        ? '-'
+        : (findings.first.recommendation ?? findings.first.title)
+            .replaceAll('\n', ' ');
+    stdout.writeln(
+        '${name.padRight(30)}${findings.length.toString().padRight(10)}${worst.padRight(9)}$top');
+  }
+  stdout.writeln();
+  stdout.writeln(
+      'legend: worst = highest severity present (blocker > major > minor > info);');
+  stdout.writeln('the CLI never executes test suites — run them per package.');
+  return blockers > 0 ? 1 : 0;
 }

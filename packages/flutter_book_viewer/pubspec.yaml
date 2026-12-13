@@ -1,0 +1,23 @@
+name: flutter_book_viewer
+description: 'Flutter widgets and layout models for interactive photo books: two-page spreads, swipeable page viewer, and normalized collage grid slots.'
+version: 0.2.0
+repository: https://github.com/MannDangrechiya/flutter-universal
+issue_tracker: https://github.com/MannDangrechiya/flutter-universal/issues
+homepage: https://github.com/MannDangrechiya/flutter-universal
+topics:
+  - book
+  - collage
+  - layout
+  - widgets
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.24.0"
+dependencies:
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  lints: ^6.0.0

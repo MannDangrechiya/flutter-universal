@@ -83,6 +83,62 @@ This roadmap is directional, not a promise of delivery dates. Each milestone mus
 - Analytics and crash reporting
 - Enterprise modularization
 
+## Package feature roadmap (post-0.2.0)
+
+Ideas for the six `packages/` libraries. Nothing here is built yet; each item
+needs a registry entry (`PLANNED`) with acceptance criteria and object code
+before work starts.
+
+### `dart_core_toolkit`
+
+- `Money` arithmetic (`+`, `-`, `*`), parsing from decimal strings, and
+  formatting with grouping separators (no `intl` dependency).
+- `Result.fold`, `map`, `mapAsync`, and `flatMap` for chains that stay typed.
+- Region-aware `PhoneValidator` metadata (country code to national format,
+  minimum/maximum length) instead of one shared rule set.
+- `AppLogger` sinks: file, in-memory ring buffer, and a forwarding sink, so apps
+  can plug their own backend without changing call sites.
+- `AppException` JSON round-trip for API error payloads.
+
+### `dart_api_response_kit`
+
+- `RetryPolicy` jitter, `Retry-After` header support, and cancellation tokens.
+- Adapters for `package:http` and Dio in optional companion packages, so the
+  core stays dependency-free.
+- Bridge types between `ApiException` and `flutter_universal_core`'s `Failure`.
+- Typed `ApiResponse<T>` helpers (`map`, `whenOk`, `whenError`).
+
+### `flutter_glass_ui`
+
+- `GlassSheet`, `GlassDialog`, `GlassNavBar`, and a glass app bar.
+- Gradient and tint presets, plus a theme extension for one-place tuning.
+- Adaptive glass quality: reduce blur on low-end devices and honor
+  reduce-transparency and reduce-motion settings.
+- RTL-aware shadows and borders; contrast check against the tinted background.
+- Golden tests for the glass surfaces at 1.0x / 1.5x / 2.0x text scale.
+
+### `flutter_book_viewer`
+
+- Real page-curl / flip animation behind the existing `BookFlipViewer` API.
+- Pinch-zoom and pan on a page, with double-tap zoom.
+- Thumbnail strip and jump-to-page control next to `PageIndicator`.
+- RTL page order and spread parity control (first page left or right).
+- Drag-and-drop rearrangement of `CollageGrid` slots with a saved layout.
+- Image preloading and decoded-image cache for large photo books.
+- Reduce-motion path: cross-fade instead of flip.
+
+### `flutter_universal_testing`
+
+- Contrast-ratio assertions and a golden-screenshot helper on top of the
+  viewport matrix.
+- `semantics` snapshot helper to catch missing labels in one call.
+
+### Cross-package
+
+- One `flutter_universal_flags` style entry point that exports a consistent,
+  documented API surface for apps that want several packages together (only if
+  a concrete reuse case is documented, per FU-PKG-003).
+
 ## Platform expansion (registry-tracked)
 
 All expansion work is tracked in `registry/capabilities.yaml` (see `docs/REGISTRY.md` for status semantics). The phase order is defined in `docs/audits/phase-0-preservation-report.md` §8 entry checklist and the expansion brief: preservation audit → registry → standards → skills → packages → CLI → CI → adapters → examples → validation → docs → release readiness. Status changes in the registry are the completion record for this roadmap; planned items must not be marked done here without a registry status promotion.

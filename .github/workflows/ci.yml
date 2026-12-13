@@ -84,6 +84,73 @@ jobs:
 
   # Phase 19 remediation (approved): continuous platform-build evidence.
   # Platform scaffolding is generated ephemerally in CI and NOT committed.
+  # Ecosystem packages (Phase 22 consolidation)
+  dart-core-toolkit:
+    name: dart_core_toolkit (dart)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+        with:
+          sdk: stable
+      - run: dart pub get
+        working-directory: packages/dart_core_toolkit
+      - run: dart analyze
+        working-directory: packages/dart_core_toolkit
+      - run: dart test
+        working-directory: packages/dart_core_toolkit
+
+  dart-api-response-kit:
+    name: dart_api_response_kit (dart)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+        with:
+          sdk: stable
+      - run: dart pub get
+        working-directory: packages/dart_api_response_kit
+      - run: dart analyze
+        working-directory: packages/dart_api_response_kit
+      - run: dart test
+        working-directory: packages/dart_api_response_kit
+
+  flutter-glass-ui:
+    name: flutter_glass_ui (flutter)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+      - run: flutter pub get
+        working-directory: packages/flutter_glass_ui
+      - run: flutter analyze
+        working-directory: packages/flutter_glass_ui
+      - run: flutter test
+        working-directory: packages/flutter_glass_ui
+
+  flutter-book-viewer:
+    name: flutter_book_viewer (flutter)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+      - run: flutter pub get
+        working-directory: packages/flutter_book_viewer
+      - run: flutter analyze
+        working-directory: packages/flutter_book_viewer
+      - run: flutter test
+        working-directory: packages/flutter_book_viewer
+
   build-web:
     name: web build (adaptive_form)
     runs-on: ubuntu-latest

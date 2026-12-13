@@ -2,6 +2,24 @@
 
 All notable changes to Flutter Universal are documented here.
 
+## [0.2.0 ecosystem packages] - 2026-12-13
+
+Published to pub.dev on 2026-12-13: `dart_core_toolkit`, `dart_api_response_kit`,
+`flutter_glass_ui`, `flutter_book_viewer` at `0.2.0`.
+
+### Added
+- `packages/dart_core_toolkit` 0.2.0 — source split, `NetworkException` / `StorageException` / `ValidationException`, `LogLevel` + logger sink, `Result` extensions; 67 tests.
+- `packages/dart_api_response_kit` 0.2.0 — source split, documented exponential backoff in `RetryPolicy`; 58 tests.
+- `packages/flutter_glass_ui` 0.2.0 — `GlassCard`, `WindowSize` breakpoints, one-label semantics for `GlassButton` / `StatusBadge`; 22 widget tests.
+- `packages/flutter_book_viewer` 0.2.0 — `CollageGrid`, `PageIndicator`, `CollageSlot` bounds checks via `ArgumentError`; 25 widget tests.
+- `example/` apps and `topics:` metadata for all four packages; `flutter_universal_testing` 1.1.0 adds the `a11y-320x568@2.0x` matrix case.
+
+### Fixed
+- `flutter_book_viewer`: duplicate `_PageIndicatorDot`, non-`ArgumentError` slot validation, missing dot keys, unused loop variable.
+- `flutter_glass_ui`: explicit semantics labels were merged with visible text.
+- `flutter_universal_testing`: invalid UTF-8 in `CHANGELOG.md`.
+- `docs/audits/phase-22-ecosystem-consolidation-report.md` now records the executed evidence the registry already referenced.
+
 ## [1.0.0] - 2026-12-11
 
 ### Added

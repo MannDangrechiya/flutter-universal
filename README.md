@@ -33,6 +33,20 @@ dev_dependencies:
 
 Then run `flutter pub get` as usual. Full API and examples: [`flutter_universal_core`](https://pub.dev/packages/flutter_universal_core) · [`flutter_universal_testing`](https://pub.dev/packages/flutter_universal_testing).
 
+**Toolkit packages** — small, dependency-free building blocks, maintained in
+[`packages/`](packages/):
+
+| Package | What it gives you | Version |
+|---|---|---|
+| [`dart_core_toolkit`](packages/dart_core_toolkit/) | `Result`, `AppException` hierarchy, `Money`, `PhoneValidator`, `AppLogger` | [0.2.0 on pub.dev](https://pub.dev/packages/dart_core_toolkit) |
+| [`dart_api_response_kit`](packages/dart_api_response_kit/) | `ApiResponse`, `ApiException`, `PagedResult`, backoff `RetryPolicy` | [0.2.0 on pub.dev](https://pub.dev/packages/dart_api_response_kit) |
+| [`flutter_glass_ui`](packages/flutter_glass_ui/) | `GlassButton`, `GlassCard`, breakpoints, badges, press feedback | [0.2.0 on pub.dev](https://pub.dev/packages/flutter_glass_ui) |
+| [`flutter_book_viewer`](packages/flutter_book_viewer/) | `BookFlipViewer`, collage grid, page indicator | [0.2.0 on pub.dev](https://pub.dev/packages/flutter_book_viewer) |
+
+Each toolkit package passes `analyze`, `format`, tests, and
+`pub publish --dry-run` (0 warnings). Release steps for the next version are in
+[`docs/PUBLISHING_CHECKLIST.md`](docs/PUBLISHING_CHECKLIST.md).
+
 ## 🔍 Check a project with the CLI
 
 ```bash
