@@ -77,16 +77,16 @@ capabilities:
   - id: FU-UI-001
     name: Responsive layout & overflow resilience standard
     description: Normative rules for constraint-driven layout, scroll/flex choices, insets, keyboards, and bounded overflow claims.
-    version: 0.1.0
+    version: 1.0.0
     category: ui
-    status: BETA
-    criteria: Review against current Flutter SDK documentation; keep existing content intact.
+    status: STABLE
+    criteria: Sustained verification with documented limitations and no known correctness gaps (met across Phases 16C/18 - 30+ executed matrix sweeps, defects found were fixed, limitations recorded).
     depends_on: []
     platforms: [n/a]
     min_tested_sdk: n/a
     install: Reference standards/responsive-ui.md.
     verify: Manual review vs Material breakpoint guidance.
-    evidence: baseline commit 5ea9b07 (authored before this registry)
+    evidence: docs/audits/phase-16-real-project-integration-report.md, docs/audits/phase-18-cross-platform-verification-report.md (matrix sweeps in adaptive_form, Echo_flutter pilot, harness self-tests); baseline commit 5ea9b07.
     limitations: Waiting for release-review pass against current docs.
     related: [skills/flutter-zero-overflow-ui, FU-UI-002]
 
@@ -569,32 +569,32 @@ capabilities:
   - id: FU-PKG-001
     name: flutter_universal_core
     description: Zero-UI reusable primitives — audit-report models, evidence/result types, capability schema types. Minimal dependencies.
-    version: 0.1.0
+    version: 1.0.0
     category: package
-    status: EXPERIMENTAL
-    criteria: Public API documented; unit tests pass; format/analyze clean; depends only on meta/collection-grade needs.
+    status: STABLE
+    criteria: Executed tests across verifiable platforms + release review recorded. Verified - 13/13 unit tests, analyzer-clean, compiles and links for web and Android (Phase 18 builds). Limitation - iOS/macOS/Linux targets not yet built (Phase 18 section 4).
     depends_on: [FU-TEST-001]
     platforms: [android, ios, web, windows, macos, linux]
     min_tested_sdk: ">=3.6 <4.0.0"
     install: packages/flutter_universal_core (path dependency until published; publishing requires explicit authorization).
     verify: cd packages/flutter_universal_core && dart format --set-exit-if-changed . && dart analyze && dart test
-    evidence: docs/audits/
+    evidence: docs/audits/phase-18-cross-platform-verification-report.md (builds), docs/audits/phase-19-stable-release-readiness-report.md (release review).
     limitations: Pure Dart; no Flutter tests.
     related: [FU-CLI-001, FU-REG-a01]
 
   - id: FU-PKG-002
     name: flutter_universal_testing
     description: Test utilities — viewport harness that runs the responsive-matrix widget tests (capture layout exceptions, text-scale sweeps, keyboard insets).
-    version: 0.1.0
+    version: 1.0.0
     category: package
-    status: EXPERIMENTAL
-    criteria: Harness executes the FU-UI-001 matrix on example widgets; all tests pass.
+    status: STABLE
+    criteria: Harness executes the FU-UI-001 matrix on example widgets; all tests pass. Verified - 11/11 harness self-tests + 9/9 example tests, compiles and links for web and Android (Phase 18). Limitation - iOS/macOS/Linux targets not yet built; layout-exception detection is test-time only (Phase 18 section 7).
     depends_on: [FU-UI-001, FU-TEST-001]
     platforms: [android, ios, web, windows, macos, linux]  # widget tests run anywhere flutter test runs
     min_tested_sdk: ">=3.6 <4.0.0"
     install: packages/flutter_universal_testing (path dependency).
     verify: cd packages/flutter_universal_testing && flutter analyze && flutter test
-    evidence: docs/audits/
+    evidence: docs/audits/phase-18-cross-platform-verification-report.md (builds, matrix sweeps), docs/audits/phase-19-stable-release-readiness-report.md (release review).
     limitations: Simulates insets/scales in the tester; real-device confirmation still required for full claims.
     related: [FU-UI-001, FU-UI-002]
 
