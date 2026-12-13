@@ -8,14 +8,14 @@ boundary, and executable tests. The gate (FU-PKG-003 in
 
 | Package | Version | Purpose | Status (registry) |
 |---|---|---|---|
-| [`flutter_universal_core`](flutter_universal_core/) | 1.0.1 | Zero-UI primitives: `Failure`/`FailureSource` (FU-NET-001 error contract), `Evidence`/`VerificationState` (four-state verification), `AuditReport`/`Finding` models (FU-CORE-001). Pure Dart, zero dependencies. | STABLE |
+| [`flutter_universal_core`](flutter_universal_core/) | 1.1.0 | Zero-UI primitives: `Failure`/`FailureSource` (FU-NET-001 error contract), `Evidence`/`VerificationState` (four-state verification), `AuditReport`/`Finding` models (FU-CORE-001). Pure Dart, zero dependencies. | STABLE |
 | [`flutter_universal_testing`](flutter_universal_testing/) | 1.1.0 | Widget-test harness for the FU-UI-001 responsive matrix: viewport cases with text scaling, keyboard insets, safe-area padding, and exception capture with case attribution. | STABLE |
 | [`dart_core_toolkit`](dart_core_toolkit/) | 0.2.1 | `Result` with guard/extensions, `AppException` hierarchy, `Money`, `PhoneValidator`, structured `AppLogger`. Zero dependencies. | EXPERIMENTAL (FU-PKG-004) |
 | [`dart_api_response_kit`](dart_api_response_kit/) | 0.2.1 | `ApiResponse`, `ApiException` with HTTP semantics, `PagedResult`, exponential-backoff `RetryPolicy.run`. Zero dependencies. | EXPERIMENTAL (FU-PKG-005) |
 | [`flutter_glass_ui`](flutter_glass_ui/) | 0.2.1 | Glassmorphic `GlassButton` / `GlassCard`, `WindowSize` breakpoints, `PressableScale`, overflow-safe `StatusBadge` with semantics. | EXPERIMENTAL (FU-UI-003) |
 | [`flutter_book_viewer`](flutter_book_viewer/) | 0.2.1 | `BookFlipViewer` with two-page spreads, `CollageSlot` / `CollageGrid` / `CollageTemplates`, `PageIndicator`. | EXPERIMENTAL (FU-UI-004) |
 
-All six packages are published on pub.dev: `flutter_universal_core` (`1.0.1`), `flutter_universal_testing` (`1.1.0`), and the four toolkit packages (`0.2.1` with full READMEs, example folders, and verified `repository` URLs). Release steps are in [`docs/PUBLISHING_CHECKLIST.md`](../docs/PUBLISHING_CHECKLIST.md).
+All six packages are published on pub.dev: `flutter_universal_core` (`1.1.0`), `flutter_universal_testing` (`1.1.0`), and the four toolkit packages (`0.2.1` with full READMEs, example folders, and verified `repository` URLs). Release steps are in [`docs/PUBLISHING_CHECKLIST.md`](../docs/PUBLISHING_CHECKLIST.md).
 
 ## Publishing from this repository only
 
