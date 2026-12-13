@@ -2,7 +2,7 @@ name: flutter_universal_testing
 description: >-
   Widget-test harness for a fixed responsive matrix: viewport sizes, text
   scale, keyboard insets, and layout-exception capture.
-version: 1.1.0
+version: 1.1.1
 repository: https://github.com/MannDangrechiya/flutter-universal/tree/main/packages/flutter_universal_testing
 issue_tracker: https://github.com/MannDangrechiya/flutter-universal/issues
 homepage: https://github.com/MannDangrechiya/flutter-universal

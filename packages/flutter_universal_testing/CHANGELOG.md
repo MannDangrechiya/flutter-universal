@@ -2,6 +2,11 @@
 
 All notable changes to `flutter_universal_testing` are documented here. Format based on Keep a Changelog; package follows SemVer. Statuses stay honest: scope of the 1.0.0 stability claim is the documented API surface (`ViewportCase`, `pumpViewportCase`, `viewportHookKey`).
 
+## [1.1.1] - 2026-12-13
+
+### Fixed
+- Documentation: updated installation snippet in `README.md` to `^1.1.1` so pub.dev matches the published package version.
+
 ## [1.1.0] - 2026-12-13
 
 ### Added
