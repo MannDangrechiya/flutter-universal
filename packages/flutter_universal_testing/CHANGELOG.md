@@ -2,6 +2,12 @@
 
 All notable changes to `flutter_universal_testing` are documented here. Format based on Keep a Changelog; package follows SemVer. Statuses stay honest: scope of the 1.0.0 stability claim is the documented API surface (`ViewportCase`, `pumpViewportCase`, `viewportHookKey`).
 
+## [1.2.0] - 2026-12-14
+
+### Added
+- `expectActionReachable(tester, finder)`: verifies that a primary action is scrolled into view (`ensureVisible`), hit-testable (`hitTestable`), and tappable across small viewports and high text scales (such as `393x852@1.8x` and `320x568@2.0x`), catching usability regressions even when no overflow exception is thrown.
+- Updated `example/test/responsive_test.dart` and `README.md` with primary-action reachability verification.
+
 ## [1.1.1] - 2026-12-13
 
 ### Fixed
