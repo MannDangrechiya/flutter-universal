@@ -94,5 +94,38 @@ Future<void> pumpViewportCase(
   }
 }
 
+/// Verifies that the primary action matched by [finder] is reachable and
+/// tappable inside the current viewport.
+///
+/// Scrolls any enclosing [Scrollable] via [WidgetTester.ensureVisible] when
+/// [scrollIntoView] is true (default), asserts the target is hit-testable
+/// (not off-screen or covered by another widget), and optionally taps it
+/// (default: true) followed by [WidgetTester.pump].
+///
+/// Pair this with [pumpViewportCase] on small viewports and high text scales
+/// (e.g. `320x568@2.0x` or `393x852@1.8x`) to catch primary actions that are
+/// pushed off-screen or obscured even when no overflow exception occurs.
+Future<void> expectActionReachable(
+  WidgetTester tester,
+  Finder finder, {
+  bool scrollIntoView = true,
+  bool tap = true,
+}) async {
+  expect(finder, findsOneWidget);
+  if (scrollIntoView) {
+    await tester.ensureVisible(finder);
+    await tester.pump();
+  }
+  expect(
+    finder.hitTestable(),
+    findsOneWidget,
+    reason: 'Expected primary action ($finder) to be visible and hit-testable.',
+  );
+  if (tap) {
+    await tester.tap(finder);
+    await tester.pump();
+  }
+}
+
 /// Key locating the harness-owned [Builder] that hosts the case widget.
 const viewportHookKey = ValueKey('flutter_universal_testing.viewportCase');

@@ -143,4 +143,60 @@ void main() {
       expect(c.logicalSize * c.devicePixelRatio, const Size(200, 400));
     });
   });
+
+  group('expectActionReachable', () {
+    testWidgets('passes when primary action is scrolled into view at 1.8x',
+        (tester) async {
+      final c = ViewportCase.fuResponsiveMatrix[4]; // a11y-393x852@1.8x
+      var tapped = false;
+      await pumpViewportCase(
+        tester,
+        c,
+        (_) => SingleChildScrollView(
+          child: Column(
+            children: [
+              const SizedBox(height: 1000),
+              FilledButton(
+                onPressed: () => tapped = true,
+                child: const Text('Continue'),
+              ),
+            ],
+          ),
+        ),
+      );
+      await expectActionReachable(tester, find.text('Continue'));
+      expect(tapped, isTrue);
+    });
+
+    testWidgets('fails when action is off-screen without scroll',
+        (tester) async {
+      final c = ViewportCase.fuResponsiveMatrix[5]; // a11y-320x568@2.0x
+      await pumpViewportCase(
+        tester,
+        c,
+        (_) => SingleChildScrollView(
+          child: Column(
+            children: [
+              const SizedBox(height: 1000),
+              FilledButton(
+                onPressed: () {},
+                child: const Text('Continue'),
+              ),
+            ],
+          ),
+        ),
+      );
+      Object? thrown;
+      try {
+        await expectActionReachable(
+          tester,
+          find.text('Continue'),
+          scrollIntoView: false,
+        );
+      } on Object catch (error) {
+        thrown = error;
+      }
+      expect(thrown, isA<TestFailure>());
+    });
+  });
 }

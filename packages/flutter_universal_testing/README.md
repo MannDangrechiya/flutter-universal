@@ -14,8 +14,8 @@ import 'package:flutter_universal_testing/flutter_universal_testing.dart';
 for (final c in ViewportCase.fuResponsiveMatrix) {
   testWidgets('login form adapts to ${c.name}', (tester) async {
     await pumpViewportCase(tester, c, (context) => const LoginForm());
-    // optional: assertions inside the matching context
-    expect(find.text('Sign in'), findsOneWidget);
+    // optional: verify the primary action is reachable & tappable, not just overflow-free
+    await expectActionReachable(tester, find.text('Sign in'));
   });
 }
 ```
@@ -33,6 +33,7 @@ A RenderFlex overflowed by 80 pixels on the right. (+1 more)
 - Injects a `MediaQuery` below `MaterialApp` so text scaling (`TextScaler.linear`), keyboard `viewInsets`, and safe-area `padding` reach the widget tree exactly as configured.
 - Provides Material localizations so Material widgets build in tests.
 - Drains all layout exceptions via the framework's supported `takeException` channel and attributes them to the case; nothing is swallowed, nothing is pre-failed.
+- Includes `expectActionReachable(tester, finder)` to verify a primary CTA is still scrolled into view, hit-testable, and tappable at small viewports and high text scales (e.g. `393×852@1.8x`, `320×568@2.0x`) — catching usability regressions even when no overflow error is thrown.
 
 ## What it cannot do (honest limitations)
 
@@ -60,7 +61,7 @@ through every case:
 for (final c in ViewportCase.fuResponsiveMatrix) {
   testWidgets('SignInCard fits ${c.name}', (tester) async {
     await pumpViewportCase(tester, c, (_) => const SignInCard());
-    expect(find.text('Sign in'), findsOneWidget);
+    await expectActionReachable(tester, find.text('Sign in'));
   });
 }
 ```

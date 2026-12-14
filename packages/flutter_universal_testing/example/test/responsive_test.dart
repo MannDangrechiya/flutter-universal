@@ -10,7 +10,7 @@ void main() {
       await pumpViewportCase(tester, viewportCase, (_) => const SignInCard());
 
       expect(find.text('Welcome back'), findsOneWidget);
-      expect(find.text('Sign in'), findsOneWidget);
+      await expectActionReachable(tester, find.text('Sign in'));
     });
   }
 }

@@ -11,6 +11,7 @@ void main() {
       await pumpViewportCase(tester, c, (context) => const AdaptiveLoginForm());
       expect(find.text('Username'), findsOneWidget);
       expect(find.text('Password'), findsOneWidget);
+      await expectActionReachable(tester, find.text('Submit'));
     });
   }
 }
