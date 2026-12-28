@@ -215,5 +215,19 @@ void main() {
       );
       await tester.pumpWidget(const SizedBox.shrink());
     });
+
+    testWidgets('fiveUp and sixUp templates render cleanly inside CollageGrid',
+        (tester) async {
+      final five = CollageTemplates.fiveUp();
+      final six = CollageTemplates.sixUp();
+      expect(five, hasLength(5));
+      expect(six, hasLength(6));
+
+      await tester.pumpWidget(buildGrid(slots: five));
+      expect(find.byKey(const ValueKey('child-4')), findsOneWidget);
+
+      await tester.pumpWidget(buildGrid(slots: six));
+      expect(find.byKey(const ValueKey('child-5')), findsOneWidget);
+    });
   });
 }

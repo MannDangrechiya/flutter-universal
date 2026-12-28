@@ -123,4 +123,9 @@ before you open a pull request.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE) and [CHANGELOG](CHANGELOG.md).
+
+## FAQ & Troubleshooting
+
+- **`CollageGrid` throws `ArgumentError`:** Ensure `slots.length == children.length` and every `CollageSlot` satisfies `0 <= left, top` and `left + width <= 1`, `top + height <= 1`.
+- **Available templates:** `CollageTemplates.twoUp()`, `threeUp()`, `quad()`, `hero()`, `fiveUp()`, and `sixUp()`.

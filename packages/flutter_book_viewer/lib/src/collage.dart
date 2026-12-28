@@ -147,6 +147,29 @@ abstract final class CollageTemplates {
       CollageSlot(left: 0.505, top: 0.6, width: 0.495, height: 0.4),
     ];
   }
+
+  /// Five slots: two equal tiles on top, three equal tiles on bottom.
+  static List<CollageSlot> fiveUp() {
+    return <CollageSlot>[
+      CollageSlot(left: 0, top: 0, width: 0.495, height: 0.495),
+      CollageSlot(left: 0.505, top: 0, width: 0.495, height: 0.495),
+      CollageSlot(left: 0, top: 0.505, width: 0.326, height: 0.495),
+      CollageSlot(left: 0.337, top: 0.505, width: 0.326, height: 0.495),
+      CollageSlot(left: 0.674, top: 0.505, width: 0.326, height: 0.495),
+    ];
+  }
+
+  /// Six slots in a two-row by three-column grid.
+  static List<CollageSlot> sixUp() {
+    return <CollageSlot>[
+      CollageSlot(left: 0, top: 0, width: 0.326, height: 0.495),
+      CollageSlot(left: 0.337, top: 0, width: 0.326, height: 0.495),
+      CollageSlot(left: 0.674, top: 0, width: 0.326, height: 0.495),
+      CollageSlot(left: 0, top: 0.505, width: 0.326, height: 0.495),
+      CollageSlot(left: 0.337, top: 0.505, width: 0.326, height: 0.495),
+      CollageSlot(left: 0.674, top: 0.505, width: 0.326, height: 0.495),
+    ];
+  }
 }
 
 /// Lays out [children] inside an [AspectRatio] box using normalized
