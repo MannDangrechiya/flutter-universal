@@ -1,3 +1,13 @@
+## 0.3.0 - 2026-12-28
+
+- Added `Money.parse(String input, {String defaultCurrency = 'USD'})` for exact
+  decimal string parsing without floating-point drift or `intl` dependency.
+- Fixed `PhoneValidator.isPossible` so the leading `+` is not counted as a
+  digit (E.164 `7..15` digit check).
+- Fixed `Money.fromMajor` IEEE-754 float-drift compensation and documented the
+  truncation-toward-zero policy.
+- Expanded unit tests (68/68 passing) and added README FAQ & Troubleshooting.
+
 ## 0.2.1 - 2026-12-13
 
 - Documentation: full README with requirements, API reference table, runnable
