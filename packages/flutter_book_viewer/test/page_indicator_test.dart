@@ -1,4 +1,6 @@
 // ignore_for_file: deprecated_member_use
+import 'dart:ui' show SemanticsFlag;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_book_viewer/flutter_book_viewer.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,6 +47,8 @@ void main() {
     final inactiveDecoration = containers[0].decoration! as BoxDecoration;
     expect(activeDecoration.color, Colors.black);
     expect(inactiveDecoration.color, Colors.black26);
+    expect(activeDecoration.shape, BoxShape.rectangle);
+    expect(activeDecoration.borderRadius, isNotNull);
 
     // The active dot is scaled up (1.25x base dot size).
     final activeSize = tester.getSize(find.byKey(_dotKey(1)));
@@ -55,13 +59,27 @@ void main() {
     expect(inactiveSize.height, closeTo(8, 0.01));
   });
 
-  testWidgets('onTap reports the tapped index', (tester) async {
+  testWidgets(
+      'onTap reports the tapped index and meets 48x48 target + semantics',
+      (tester) async {
     final tapped = <int>[];
     await tester.pumpWidget(buildIndicator(
       count: 5,
       activeIndex: 0,
       onTap: tapped.add,
     ));
+
+    final handle = tester.ensureSemantics();
+    final detectors = find.byType(GestureDetector);
+    expect(detectors, findsNWidgets(5));
+    final targetSize = tester.getSize(detectors.at(2));
+    expect(targetSize.width, greaterThanOrEqualTo(48));
+    expect(targetSize.height, greaterThanOrEqualTo(48));
+
+    final semantics = tester.getSemantics(detectors.at(2));
+    expect(semantics.label, 'Page 3 of 5');
+    expect(semantics.hasFlag(SemanticsFlag.isButton), isTrue);
+    handle.dispose();
 
     await tester.tap(find.byKey(_dotKey(2)));
     await tester.pump();

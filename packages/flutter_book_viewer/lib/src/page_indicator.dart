@@ -50,6 +50,7 @@ class PageIndicator extends StatelessWidget {
         for (var i = 0; i < count; i++)
           _PageIndicatorDot(
             index: i,
+            count: count,
             size: dotSize,
             active: i == activeIndex,
             activeColor: activeColor,
@@ -64,6 +65,7 @@ class PageIndicator extends StatelessWidget {
 class _PageIndicatorDot extends StatelessWidget {
   const _PageIndicatorDot({
     required this.index,
+    required this.count,
     required this.size,
     required this.active,
     required this.activeColor,
@@ -72,6 +74,7 @@ class _PageIndicatorDot extends StatelessWidget {
   });
 
   final int index;
+  final int count;
   final double size;
   final bool active;
   final Color activeColor;
@@ -87,16 +90,29 @@ class _PageIndicatorDot extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         color: color,
-        shape: BoxShape.circle,
+        borderRadius: BorderRadius.circular(size),
       ),
     );
     if (onTap == null) {
       return dot;
     }
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: dot,
+    return Semantics(
+      button: true,
+      selected: active,
+      label: 'Page ${index + 1} of $count',
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: dot,
+          ),
+        ),
+      ),
     );
   }
 }

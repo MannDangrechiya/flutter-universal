@@ -10,6 +10,8 @@ page indicator that never overflows.
 Maintained in
 [MannDangrechiya/flutter-universal](https://github.com/MannDangrechiya/flutter-universal/tree/main/packages/flutter_book_viewer).
 
+![flutter_book_viewer example](screenshots/book_demo.png)
+
 ## Install
 
 ```bash
