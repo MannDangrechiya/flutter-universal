@@ -1,3 +1,15 @@
+## 0.3.0 - 2026-12-28
+
+- Added optional `tintColor`, `borderColor`, and `blur` customization to
+  `GlassCard` and `GlassButton`.
+- Added visibly dimmed disabled styling, `InkWell` `borderRadius`, and
+  `Semantics(button: true, enabled: ...)` to `GlassButton`.
+- Added `enabled`, `semanticsLabel`, `Semantics`, and keyboard (`Enter`/`Space`)
+  activation to `PressableScale`.
+- Polished `example/lib/main.dart` with dark/light gradient backdrop, added
+  `screenshots/glass_demo.png` to `README.md`, and removed redundant `lints` dep.
+- Expanded widget tests (25/25 passing).
+
 ## 0.2.1 - 2026-12-13
 
 - Documentation: full README with requirements, widget reference table,
