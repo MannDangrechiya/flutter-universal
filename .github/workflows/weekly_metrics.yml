@@ -1,0 +1,27 @@
+name: weekly-metrics
+
+permissions:
+  contents: read
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  collect:
+    name: Collect pub.dev & GitHub metrics
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+      - name: Run metrics collector
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: dart run tools/analytics/collect_metrics.dart docs/metrics
+      - name: Upload metrics snapshot artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886d43607fa02 # v4
+        with:
+          name: weekly-metrics-snapshot
+          path: docs/metrics/

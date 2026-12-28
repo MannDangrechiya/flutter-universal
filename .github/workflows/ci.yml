@@ -62,9 +62,24 @@ jobs:
           channel: stable
           flutter-version: 3.50.1
       - run: flutter --version
-      - run: cd packages/flutter_universal_testing && flutter pub get
-      - run: flutter analyze packages/flutter_universal_testing
-      - run: cd packages/flutter_universal_testing && flutter test
+      - run: cd packages/flutter_universal_testing && flutter pub get && dart format --output=none --set-exit-if-changed . && flutter analyze && flutter test
+
+  ecosystem-showcase:
+    name: ecosystem_showcase (flutter)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+      - run: flutter pub get
+        working-directory: examples/ecosystem_showcase
+      - run: flutter analyze
+        working-directory: examples/ecosystem_showcase
+      - run: flutter test
+        working-directory: examples/ecosystem_showcase
 
   example-tests:
     name: adaptive_form example (flutter)
@@ -96,6 +111,8 @@ jobs:
           sdk: stable
       - run: dart pub get
         working-directory: packages/dart_core_toolkit
+      - run: dart format --output=none --set-exit-if-changed .
+        working-directory: packages/dart_core_toolkit
       - run: dart analyze
         working-directory: packages/dart_core_toolkit
       - run: dart test
@@ -111,6 +128,8 @@ jobs:
         with:
           sdk: stable
       - run: dart pub get
+        working-directory: packages/dart_api_response_kit
+      - run: dart format --output=none --set-exit-if-changed .
         working-directory: packages/dart_api_response_kit
       - run: dart analyze
         working-directory: packages/dart_api_response_kit
@@ -129,6 +148,8 @@ jobs:
           flutter-version: 3.50.1
       - run: flutter pub get
         working-directory: packages/flutter_glass_ui
+      - run: dart format --output=none --set-exit-if-changed .
+        working-directory: packages/flutter_glass_ui
       - run: flutter analyze
         working-directory: packages/flutter_glass_ui
       - run: flutter test
@@ -145,6 +166,8 @@ jobs:
           channel: stable
           flutter-version: 3.50.1
       - run: flutter pub get
+        working-directory: packages/flutter_book_viewer
+      - run: dart format --output=none --set-exit-if-changed .
         working-directory: packages/flutter_book_viewer
       - run: flutter analyze
         working-directory: packages/flutter_book_viewer
