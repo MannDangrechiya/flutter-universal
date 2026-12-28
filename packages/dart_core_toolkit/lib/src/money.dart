@@ -17,11 +17,12 @@ class Money implements Comparable<Money> {
 
   /// Creates a [Money] value from a major-unit amount such as `12.34`.
   ///
-  /// The fractional part beyond two decimal places is truncated, so
-  /// `Money.fromMajor(1.999)` stores 199 cents.
+  /// Policy: fractional values beyond two decimal places are **truncated**
+  /// toward zero (not rounded), so `Money.fromMajor(1.999)` stores `199`
+  /// cents and `Money.fromMajor(-1.999)` stores `-199` cents. A tiny
+  /// `1e-9` compensation is applied before truncation to prevent IEEE-754
+  /// binary float drift (e.g. `19.99 * 100 = 1998.9999999999998`).
   factory Money.fromMajor(num major, {String currency = 'USD'}) {
-    // Compensate for IEEE-754 binary float drift (e.g. 19.99 * 100 = 1998.9999999999998)
-    // while preserving truncation semantics for values like 1.999 -> 199.
     final scaled = major * 100;
     final adjusted = scaled >= 0 ? scaled + 1e-9 : scaled - 1e-9;
     return Money(cents: adjusted.truncate(), currency: currency);

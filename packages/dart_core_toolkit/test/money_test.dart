@@ -34,8 +34,14 @@ void main() {
           const Money(cents: 5, currency: 'GBP'));
     });
 
-    test('fromMajor handles negatives', () {
+    test('fromMajor handles negatives, zero, and boundary fractions', () {
       expect(Money.fromMajor(-3.2), const Money(cents: -320));
+      expect(Money.fromMajor(-19.99), const Money(cents: -1999));
+      expect(Money.fromMajor(-1.999), const Money(cents: -199));
+      expect(Money.fromMajor(0), const Money(cents: 0));
+      expect(Money.fromMajor(0.001), const Money(cents: 0));
+      expect(Money.fromMajor(0.009), const Money(cents: 0));
+      expect(Money.fromMajor(999999.99), const Money(cents: 99999999));
     });
   });
 

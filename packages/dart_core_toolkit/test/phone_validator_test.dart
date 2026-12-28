@@ -68,6 +68,9 @@ void main() {
       expect(PhoneValidator.isPossible('+1 (415) 555-2671'), isTrue);
       expect(PhoneValidator.isPossible('+123456789012345'), isTrue);
       expect(PhoneValidator.isPossible('+123456'), isFalse);
+      expect(PhoneValidator.isPossible('++1234567'), isTrue);
+      expect(PhoneValidator.isPossible('   +1   '), isFalse);
+      expect(PhoneValidator.isPossible('abc-123'), isFalse);
       expect(PhoneValidator.isPossible('12 34'), isFalse);
       expect(PhoneValidator.isPossible(''), isFalse);
     });
