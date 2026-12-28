@@ -96,4 +96,9 @@ before you open a pull request.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE) and [CHANGELOG](CHANGELOG.md).
+
+## FAQ & Troubleshooting
+
+- **Why does `Failure` collide with `flutter_universal_core`?** Both packages export a `Failure` class (`Failure<T, E>` vs `Failure`). Use `import 'package:flutter_universal_core/flutter_universal_core.dart' as fu;` when importing both in the same file.
+- **Why does `Money.fromMajor(1.999)` return `199`?** By policy, `Money.fromMajor` and `Money.parse` truncate beyond two decimal places toward zero. Use `Money.parse('19.99')` for exact string parsing without binary float drift.

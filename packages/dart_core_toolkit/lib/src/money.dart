@@ -28,6 +28,41 @@ class Money implements Comparable<Money> {
     return Money(cents: adjusted.truncate(), currency: currency);
   }
 
+  /// Parses a decimal string such as `'19.99'`, `'-4.50'`, `'USD 19.99'`, or
+  /// `'1,234.56'` into a [Money] value without floating-point precision loss.
+  ///
+  /// Fractional digits beyond two decimal places are truncated toward zero
+  /// (consistent with [Money.fromMajor]). Throws [FormatException] for empty
+  /// or malformed strings.
+  factory Money.parse(String input, {String defaultCurrency = 'USD'}) {
+    final trimmed = input.trim();
+    if (trimmed.isEmpty) {
+      throw FormatException('Empty money string', input);
+    }
+
+    var currency = defaultCurrency;
+    var numericPart = trimmed;
+    final currencyMatch = RegExp(r'^([A-Za-z]{3})\s+(.+)$').firstMatch(trimmed);
+    if (currencyMatch != null) {
+      currency = currencyMatch.group(1)!.toUpperCase();
+      numericPart = currencyMatch.group(2)!.trim();
+    }
+
+    final cleaned = numericPart.replaceAll(',', '');
+    final match = RegExp(r'^([+-])?(\d+)(?:\.(\d+))?$').firstMatch(cleaned);
+    if (match == null) {
+      throw FormatException('Invalid money format: "$input"', input);
+    }
+
+    final negative = match.group(1) == '-';
+    final whole = int.parse(match.group(2)!);
+    final fracRaw = match.group(3) ?? '';
+    final fracTwo = fracRaw.padRight(2, '0').substring(0, 2);
+    final minor = int.parse(fracTwo);
+    final total = whole * 100 + minor;
+    return Money(cents: negative ? -total : total, currency: currency);
+  }
+
   /// Amount in minor units (e.g., cents). May be negative.
   final int cents;
 

@@ -43,6 +43,18 @@ void main() {
       expect(Money.fromMajor(0.009), const Money(cents: 0));
       expect(Money.fromMajor(999999.99), const Money(cents: 99999999));
     });
+
+    test('parse handles decimal strings, currency prefixes, and errors', () {
+      expect(Money.parse('19.99'), const Money(cents: 1999));
+      expect(Money.parse('-4.50'), const Money(cents: -450));
+      expect(Money.parse('EUR 1,234.56'),
+          const Money(cents: 123456, currency: 'EUR'));
+      expect(Money.parse('42'), const Money(cents: 4200));
+      expect(Money.parse('1.999'), const Money(cents: 199));
+      expect(() => Money.parse(''), throwsFormatException);
+      expect(() => Money.parse('abc'), throwsFormatException);
+      expect(() => Money.parse('12.34.56'), throwsFormatException);
+    });
   });
 
   group('Money arithmetic', () {
