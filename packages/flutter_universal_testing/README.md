@@ -128,4 +128,9 @@ before you open a pull request.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE) and [CHANGELOG](CHANGELOG.md).
+
+## FAQ & Troubleshooting
+
+- **Why must `flutter_universal_testing` be in `dev_dependencies`?** It imports `flutter_test` from the Flutter SDK, which is only available in test builds.
+- **How do I test RTL layouts?** Pass `textDirection: TextDirection.rtl` to `ViewportCase`.

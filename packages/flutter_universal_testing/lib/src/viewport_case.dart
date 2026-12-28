@@ -1,4 +1,4 @@
-import 'dart:ui' show Size;
+import 'dart:ui' show Size, TextDirection;
 
 import 'package:flutter/widgets.dart' show EdgeInsets;
 
@@ -7,7 +7,7 @@ import 'package:flutter/widgets.dart' show EdgeInsets;
 /// Sizes are **logical** (device-independent) pixels. [devicePixelRatio]
 /// maps them onto the test surface; [textScale] sets text scaling;
 /// [viewInsets] simulates a visible keyboard; [padding] simulates notches
-/// and system bars (FU-UI-001 insets guidance).
+/// and system bars (FU-UI-001 insets guidance); [textDirection] sets LTR/RTL.
 class ViewportCase {
   /// Creates a viewport case.
   const ViewportCase({
@@ -17,6 +17,7 @@ class ViewportCase {
     this.textScale = 1.0,
     this.viewInsets = EdgeInsets.zero,
     this.padding = EdgeInsets.zero,
+    this.textDirection = TextDirection.ltr,
   });
 
   /// Logical size of the test surface.
@@ -37,6 +38,10 @@ class ViewportCase {
 
   /// Simulated safe-area padding (notches, system bars).
   final EdgeInsets padding;
+
+  /// Text directionality for the test surface ([TextDirection.ltr] or
+  /// [TextDirection.rtl]).
+  final TextDirection textDirection;
 
   /// The FU-UI-001 minimum matrix. Projects SHOULD extend rather than
   /// replace it; a replaced matrix must be justified in the project's docs.

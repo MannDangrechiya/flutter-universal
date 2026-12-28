@@ -82,6 +82,17 @@ class Failure {
   /// Additional, non-sensitive diagnostic context.
   final Map<String, Object?>? details;
 
+  /// Returns a JSON-safe map of this failure, omitting [cause] so internal
+  /// exceptions are never accidentally surfaced.
+  Map<String, Object?> toJson() => {
+        'source': source.name,
+        if (code != null) 'code': code,
+        'message': message,
+        if (statusCode != null) 'statusCode': statusCode,
+        'retryable': retryable,
+        if (details != null) 'details': details,
+      };
+
   /// Returns a brief, non-sensitive representation for logs.
   @override
   String toString() => 'Failure(${source.name}'

@@ -102,4 +102,8 @@ before you open a pull request.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE) and [CHANGELOG](CHANGELOG.md).
+
+## FAQ & Troubleshooting
+
+- **How do I serialize `Failure` safely?** Call `failure.toJson()`, which serializes `source`, `code`, `message`, `statusCode`, `retryable`, and `details` while omitting `cause` so internal exceptions are never leaked.

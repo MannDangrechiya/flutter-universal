@@ -55,7 +55,7 @@ Future<void> pumpViewportCase(
       builder: (context, _) => MediaQuery(
         data: mediaQuery,
         child: Directionality(
-          textDirection: TextDirection.ltr,
+          textDirection: c.textDirection,
           child: Material(
             child: Builder(key: viewportHookKey, builder: builder),
           ),

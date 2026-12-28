@@ -32,5 +32,22 @@ void main() {
       const f = Failure(source: FailureSource.client, message: 'invalid input');
       expect(f.retryable, isFalse);
     });
+
+    test('toJson serializes public fields and omits cause', () {
+      final f = Failure(
+        source: FailureSource.server,
+        code: 'srv.503',
+        message: 'Service unavailable',
+        statusCode: 503,
+        retryable: true,
+        cause: Exception('secret internal trace'),
+      );
+      final json = f.toJson();
+      expect(json['source'], 'server');
+      expect(json['code'], 'srv.503');
+      expect(json['statusCode'], 503);
+      expect(json['retryable'], isTrue);
+      expect(json.containsKey('cause'), isFalse);
+    });
   });
 }

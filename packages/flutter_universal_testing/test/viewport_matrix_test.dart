@@ -198,5 +198,23 @@ void main() {
       }
       expect(thrown, isA<TestFailure>());
     });
+
+    testWidgets('supports RTL textDirection on ViewportCase', (tester) async {
+      const rtlCase = ViewportCase(
+        name: 'rtl-phone',
+        logicalSize: Size(393, 852),
+        textDirection: TextDirection.rtl,
+      );
+      TextDirection? observed;
+      await pumpViewportCase(
+        tester,
+        rtlCase,
+        (context) {
+          observed = Directionality.of(context);
+          return const Text('مرحبا');
+        },
+      );
+      expect(observed, TextDirection.rtl);
+    });
   });
 }
