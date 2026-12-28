@@ -21,8 +21,10 @@ abstract final class PhoneValidator {
   /// Returns `true` if the normalized [input] contains a plausible number of
   /// digits: between 7 and 15 inclusive (E.164 allows up to 15).
   static bool isPossible(String input) {
-    final length = normalize(input).length;
-    return length >= 7 && length <= 15;
+    final normalized = normalize(input);
+    final digitCount =
+        normalized.startsWith('+') ? normalized.length - 1 : normalized.length;
+    return digitCount >= 7 && digitCount <= 15;
   }
 
   /// Returns `true` if [input] is a valid phone number.

@@ -27,6 +27,8 @@ void main() {
 
     test('fromMajor truncates beyond two decimals', () {
       expect(Money.fromMajor(12.34), const Money(cents: 1234));
+      expect(Money.fromMajor(19.99), const Money(cents: 1999));
+      expect(Money.fromMajor(1.13), const Money(cents: 113));
       expect(Money.fromMajor(1.999), const Money(cents: 199));
       expect(Money.fromMajor(0.05, currency: 'GBP'),
           const Money(cents: 5, currency: 'GBP'));

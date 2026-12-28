@@ -117,3 +117,15 @@ dev_dependencies:
   flutter_universal_testing:
     path: ../flutter-universal/packages/flutter_universal_testing
 ```
+
+## Issues and contributions
+
+Report a bug or request a feature in the
+[issue tracker](https://github.com/MannDangrechiya/flutter-universal/issues).
+Read
+[CONTRIBUTING.md](https://github.com/MannDangrechiya/flutter-universal/blob/main/CONTRIBUTING.md)
+before you open a pull request.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

@@ -16,11 +16,8 @@ Zero-UI reusable primitives for the Flutter Universal platform. **Pure Dart** â€
 ```dart
 import 'package:flutter_universal_core/flutter_universal_core.dart';
 
-// In a repository, at the error boundary:
-try {
-  final user = await api.fetchUser(id);
-  return ResultOk(user);
-} on SocketException {
+// At a repository error boundary:
+Failure mapNetworkError() {
   return const Failure(
     source: FailureSource.network,
     message: 'No connection',
@@ -94,3 +91,15 @@ dependencies:
   flutter_universal_core:
     path: ../flutter-universal/packages/flutter_universal_core
 ```
+
+## Issues and contributions
+
+Report a bug or request a feature in the
+[issue tracker](https://github.com/MannDangrechiya/flutter-universal/issues).
+Read
+[CONTRIBUTING.md](https://github.com/MannDangrechiya/flutter-universal/blob/main/CONTRIBUTING.md)
+before you open a pull request.
+
+## License
+
+MIT â€” see [LICENSE](LICENSE).

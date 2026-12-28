@@ -32,14 +32,14 @@ Future<void> main() async {
   print(user.isClientError); // true
 
   final retried = await RetryPolicy.run(
-    () async => fetchSomething(),
+    () async => const ApiResponse.ok({'status': 'ready'}),
     policy: const RetryPolicy(
       maxAttempts: 3,
       initialDelay: Duration(milliseconds: 200),
     ),
     onRetry: (attempt, delay) => print('retry $attempt in $delay'),
   );
-  print(retried.isOk);
+  print(retried.isOk); // true
 }
 ```
 

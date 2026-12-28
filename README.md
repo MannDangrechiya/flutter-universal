@@ -9,7 +9,7 @@
 
 It gives you three things that work together or on their own:
 
-1. **Two Flutter packages** (on pub.dev) — reliable building blocks plus an automatic responsive-layout test.
+1. **Six Dart & Flutter packages** (on pub.dev) — reliable building blocks plus an automatic responsive-layout test.
 2. **A CLI inspector** — checks any Flutter project and reports what's missing (tests, CI, lint setup).
 3. **10 AI-agent skills** — Markdown rulebooks that make Claude Code, Codex, or Cursor follow your engineering standards instead of guessing.
 
@@ -28,7 +28,7 @@ dependencies:
 
 ```yaml
 dev_dependencies:
-  flutter_universal_testing: ^1.1.1
+  flutter_universal_testing: ^1.2.0
 ```
 
 Then run `flutter pub get` as usual. Full API and examples: [`flutter_universal_core`](https://pub.dev/packages/flutter_universal_core) · [`flutter_universal_testing`](https://pub.dev/packages/flutter_universal_testing).
@@ -78,7 +78,7 @@ Each adapter documents exactly what was verified and what wasn't, plus update/re
 
 | Part | Status |
 |---|---|
-| `flutter_universal_core` 1.1.0, `flutter_universal_testing` 1.1.1, FU-UI-001 standard | **STABLE** — 16 + 12 tests pass locally, example app passes 6/6 viewport cases, web + Android builds verified in CI |
+| `flutter_universal_core` 1.1.0, `flutter_universal_testing` 1.2.0, FU-UI-001 standard | **STABLE** — 16 + 14 tests pass locally, example app passes 6/6 viewport cases, web + Android builds verified in CI |
 | `dart_core_toolkit`, `dart_api_response_kit`, `flutter_glass_ui`, `flutter_book_viewer` | **EXPERIMENTAL** — published at 0.2.1, 160/160 pub points each, 67 + 58 + 22 + 25 tests |
 | CLI and 10 skills | Usable today, 29 CLI tests, format-verified |
 | Agent adapters (Claude Code / Codex / Cursor) | **EXPERIMENTAL** — live in-agent verification still open |
