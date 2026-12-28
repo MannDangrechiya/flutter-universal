@@ -1,3 +1,11 @@
+## 0.3.0 - 2026-12-28
+
+- Added `jitter` (`bool jitter = false`) and optional `Random? random` to
+  `RetryPolicy.delayForAttempt`.
+- Added pure Dart, WASM-safe `RetryPolicy.parseRetryAfter(String? headerValue)`.
+- Fixed README Quick Start snippet and added FAQ & Troubleshooting.
+- Expanded unit tests (60/60 passing).
+
 ## 0.2.1 - 2026-12-13
 
 - Documentation: full README with requirements, API reference table, retry
