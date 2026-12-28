@@ -105,7 +105,7 @@ flutter test
 
 ```yaml
 dev_dependencies:
-  flutter_universal_testing: ^1.2.0
+  flutter_universal_testing: ^1.3.0
 ```
 
 Published on pub.dev: https://pub.dev/packages/flutter_universal_testing

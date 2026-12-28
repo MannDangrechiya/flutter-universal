@@ -2,6 +2,14 @@
 
 All notable changes to `flutter_universal_testing` are documented here. Format based on Keep a Changelog; package follows SemVer. Statuses stay honest: scope of the 1.0.0 stability claim is the documented API surface (`ViewportCase`, `pumpViewportCase`, `viewportHookKey`).
 
+## [1.3.0] - 2026-12-28
+
+### Added
+- `textDirection` (`TextDirection.ltr` default) on `ViewportCase` and
+  `pumpViewportCase` for RTL responsive layout testing.
+- Added Issues/License/FAQ sections to `README.md` and RTL widget test (15/15
+  passing).
+
 ## [1.2.0] - 2026-12-14
 
 ### Added
