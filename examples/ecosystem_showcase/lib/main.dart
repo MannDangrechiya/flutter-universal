@@ -1,9 +1,9 @@
 import 'package:dart_api_response_kit/dart_api_response_kit.dart';
 import 'package:dart_core_toolkit/dart_core_toolkit.dart' as toolkit;
-import 'package:flutter/material.dart';
 import 'package:flutter_book_viewer/flutter_book_viewer.dart';
 import 'package:flutter_glass_ui/flutter_glass_ui.dart';
 import 'package:flutter_universal_core/flutter_universal_core.dart' as core;
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const EcosystemShowcaseApp());
 

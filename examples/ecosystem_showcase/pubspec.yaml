@@ -20,6 +20,7 @@ dependencies:
     path: ../../packages/flutter_glass_ui
   flutter_universal_core:
     path: ../../packages/flutter_universal_core
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_lints: ^6.0.0
