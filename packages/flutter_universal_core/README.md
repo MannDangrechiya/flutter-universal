@@ -68,7 +68,7 @@ Latest executed results are recorded in `docs/audits/` phase reports.
 
 ```yaml
 dependencies:
-  flutter_universal_core: ^1.1.0
+  flutter_universal_core: ^1.2.0
 ```
 
 Published on pub.dev: https://pub.dev/packages/flutter_universal_core

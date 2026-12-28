@@ -2,6 +2,14 @@
 
 All notable changes to `flutter_universal_core` are documented here. Format based on Keep a Changelog; package follows SemVer. Statuses stay honest: scope of the 1.0.0 stability claim is the documented API surface (`Evidence`, `Failure`, `AuditReport` and related types).
 
+## [1.2.0] - 2026-12-28
+
+### Added
+- `Failure.toJson()` for safe JSON serialization of `source`, `code`, `message`,
+  `statusCode`, `retryable`, and `details` while omitting `cause`.
+- Fixed README usage snippet, added Issues/License/FAQ sections, and added unit
+  tests (17/17 passing).
+
 ## [1.1.0] - 2026-12-13
 
 ### Added
