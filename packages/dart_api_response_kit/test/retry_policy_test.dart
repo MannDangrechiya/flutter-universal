@@ -246,5 +246,26 @@ void main() {
       );
       expect(result, 7);
     });
+
+    test('jitter scales delay within 50%..100% of capped backoff', () {
+      const policy = RetryPolicy(
+        initialDelay: Duration(milliseconds: 100),
+        backoffFactor: 2.0,
+        jitter: true,
+      );
+      for (var i = 0; i < 10; i++) {
+        final d = policy.delayForAttempt(1);
+        expect(d.inMilliseconds, inInclusiveRange(100, 200));
+      }
+    });
+
+    test('parseRetryAfter parses integer seconds and rejects invalid inputs',
+        () {
+      expect(RetryPolicy.parseRetryAfter('5'), const Duration(seconds: 5));
+      expect(RetryPolicy.parseRetryAfter(' 0 '), Duration.zero);
+      expect(RetryPolicy.parseRetryAfter(null), isNull);
+      expect(RetryPolicy.parseRetryAfter('-1'), isNull);
+      expect(RetryPolicy.parseRetryAfter('abc'), isNull);
+    });
   });
 }

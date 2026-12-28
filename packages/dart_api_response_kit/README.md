@@ -103,4 +103,9 @@ before you open a pull request.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE) and [CHANGELOG](CHANGELOG.md).
+
+## FAQ & Troubleshooting
+
+- **Should I retry `POST` requests?** Only retry idempotent operations (`GET`, `PUT`, `DELETE`, or `POST` with an idempotency key). Pass `shouldRetry` to `RetryPolicy.run` to opt out of non-idempotent mutations or `4xx` client errors.
+- **How do I use `Retry-After` headers?** Call `RetryPolicy.parseRetryAfter(headers['retry-after'])` to parse integer-second delays into a `Duration`.

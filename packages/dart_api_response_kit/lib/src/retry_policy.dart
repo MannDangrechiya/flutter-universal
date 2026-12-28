@@ -9,6 +9,7 @@ class RetryPolicy {
     this.initialDelay = const Duration(milliseconds: 300),
     this.backoffFactor = 2.0,
     this.maxDelay = const Duration(seconds: 10),
+    this.jitter = false,
   });
 
   /// Maximum number of attempts before failing.
@@ -25,18 +26,43 @@ class RetryPolicy {
   /// Upper bound for any single computed delay.
   final Duration maxDelay;
 
+  /// Whether [delayForAttempt] applies randomized half-jitter (`50%..100%` of
+  /// the computed backoff) to reduce thundering-herd retries.
+  final bool jitter;
+
   /// Computes the backoff delay for a given zero-based [attempt].
   ///
   /// With [backoffFactor] `> 1` the delay grows exponentially:
   /// `min(initialDelay * backoffFactor^attempt, maxDelay)`. With
   /// [backoffFactor] `== 1` the delay stays linear:
   /// `initialDelay * (attempt + 1)`.
-  Duration delayForAttempt(int attempt) {
+  ///
+  /// When [jitter] is `true`, scales the capped delay by `0.5 + 0.5 * r`
+  /// using [random] (or a default [Random] instance).
+  Duration delayForAttempt(int attempt, {Random? random}) {
+    final Duration base;
     if (backoffFactor == 1) {
       // Preserve the original linear behavior: initialDelay * (attempt + 1).
-      return _cap(initialDelay * (attempt + 1));
+      base = _cap(initialDelay * (attempt + 1));
+    } else {
+      base = _cap(initialDelay * pow(backoffFactor, attempt).toDouble());
     }
-    return _cap(initialDelay * pow(backoffFactor, attempt).toDouble());
+    if (!jitter) return base;
+    final rng = random ?? Random();
+    final factor = 0.5 + 0.5 * rng.nextDouble();
+    return Duration(microseconds: (base.inMicroseconds * factor).round());
+  }
+
+  /// Parses an HTTP `Retry-After` header value in integer seconds (e.g. `'5'`)
+  /// into a [Duration].
+  ///
+  /// Pure Dart & WASM-safe: returns `null` for `null`, negative, or
+  /// non-integer values.
+  static Duration? parseRetryAfter(String? headerValue) {
+    if (headerValue == null) return null;
+    final seconds = int.tryParse(headerValue.trim());
+    if (seconds == null || seconds < 0) return null;
+    return Duration(seconds: seconds);
   }
 
   Duration _cap(Duration delay) => delay > maxDelay ? maxDelay : delay;
