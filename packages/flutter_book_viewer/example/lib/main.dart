@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_book_viewer/flutter_book_viewer.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const BookExampleApp());
 

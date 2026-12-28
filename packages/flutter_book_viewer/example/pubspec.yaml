@@ -11,3 +11,4 @@ dependencies:
     sdk: flutter
   flutter_book_viewer:
     path: ../
+  material_ui: ^1.14.0
