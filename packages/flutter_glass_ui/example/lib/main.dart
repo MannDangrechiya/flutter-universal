@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_glass_ui/flutter_glass_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const GlassExampleApp());
 
