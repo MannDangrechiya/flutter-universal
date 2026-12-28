@@ -107,4 +107,9 @@ before you open a pull request.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE) and [CHANGELOG](CHANGELOG.md).
+
+## FAQ & Troubleshooting
+
+- **Why can't I see the glass blur?** `BackdropFilter` blurs widgets painted *behind* the card. On a solid white `Scaffold`, place a gradient, image, or colorful surface behind `GlassCard` / `GlassButton`.
+- **How do I customize tint or blur?** Pass `tintColor`, `borderColor`, and `blur` to `GlassCard` or `GlassButton`.

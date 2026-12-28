@@ -13,6 +13,9 @@ class GlassButton extends StatelessWidget {
     this.padding = const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
     this.semanticsLabel,
     this.tooltip,
+    this.blur = 12,
+    this.tintColor,
+    this.borderColor,
     super.key,
   });
 
@@ -36,6 +39,15 @@ class GlassButton extends StatelessWidget {
   /// Optional message shown in a [Tooltip] on long-press or hover.
   final String? tooltip;
 
+  /// Backdrop blur sigma applied on both axes.
+  final double blur;
+
+  /// Optional enabled surface tint color. Defaults to 16% white.
+  final Color? tintColor;
+
+  /// Optional enabled border color. Defaults to 30% white.
+  final Color? borderColor;
+
   @override
   Widget build(BuildContext context) {
     final bool enabled = onPressed != null;
@@ -49,9 +61,11 @@ class GlassButton extends StatelessWidget {
     Widget button = ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
         child: Material(
-          color: Colors.white.withValues(alpha: enabled ? 0.16 : 0.06),
+          color: enabled
+              ? (tintColor ?? Colors.white.withValues(alpha: 0.16))
+              : Colors.white.withValues(alpha: 0.06),
           child: InkWell(
             borderRadius: BorderRadius.circular(borderRadius),
             onTap: onPressed,
@@ -60,7 +74,9 @@ class GlassButton extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(borderRadius),
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: enabled ? 0.30 : 0.12),
+                  color: enabled
+                      ? (borderColor ?? Colors.white.withValues(alpha: 0.30))
+                      : Colors.white.withValues(alpha: 0.12),
                 ),
               ),
               child: Text(

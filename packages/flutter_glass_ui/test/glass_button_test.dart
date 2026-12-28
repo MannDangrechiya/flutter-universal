@@ -86,4 +86,64 @@ void main() {
         .pumpWidget(_host(GlassButton(label: 'Hello', onPressed: () {})));
     expect(find.text('Hello'), findsOneWidget);
   });
+
+  testWidgets('supports custom tintColor, borderColor, and blur',
+      (tester) async {
+    await tester.pumpWidget(
+      _host(
+        GlassButton(
+          label: 'Custom',
+          tintColor: Colors.teal,
+          borderColor: Colors.amber,
+          blur: 16,
+          onPressed: () {},
+        ),
+      ),
+    );
+    final material = tester.widget<Material>(
+      find.descendant(
+        of: find.byType(GlassButton),
+        matching: find.byType(Material),
+      ),
+    );
+    expect(material.color, Colors.teal);
+  });
+
+  testWidgets('GlassCard supports custom tintColor, borderColor, and blur',
+      (tester) async {
+    await tester.pumpWidget(
+      _host(
+        const GlassCard(
+          tintColor: Colors.indigo,
+          borderColor: Colors.cyan,
+          blur: 8,
+          child: Text('Inside'),
+        ),
+      ),
+    );
+    expect(find.text('Inside'), findsOneWidget);
+  });
+
+  testWidgets('PressableScale exposes semantics and disabled state',
+      (tester) async {
+    var tapped = false;
+    await tester.pumpWidget(
+      _host(
+        PressableScale(
+          enabled: false,
+          semanticsLabel: 'Disabled card',
+          onTap: () => tapped = true,
+          child: const Text('Card'),
+        ),
+      ),
+    );
+    await tester.tap(find.byType(PressableScale));
+    expect(tapped, isFalse);
+    final handle = tester.ensureSemantics();
+    final semantics = tester.getSemantics(find.byType(PressableScale));
+    expect(semantics.label, contains('Disabled card'));
+    expect(semantics.hasFlag(SemanticsFlag.isButton), isTrue);
+    expect(semantics.hasFlag(SemanticsFlag.isEnabled), isFalse);
+    handle.dispose();
+  });
 }
