@@ -1,3 +1,13 @@
+## 0.3.0 - 2026-12-28
+
+- Added `CollageTemplates.fiveUp()` and `CollageTemplates.sixUp()`.
+- Fixed `PageIndicator` active dot pill geometry (`BoxShape.rectangle` +
+  `BorderRadius.circular(size)`) and added `48x48` interactive touch targets +
+  `Semantics` labels when `onTap != null`.
+- Polished `example/lib/main.dart` with two-page spread + collages, added
+  `screenshots/book_demo.png` to `README.md`, and removed redundant `lints` dep.
+- Expanded widget tests (26/26 passing).
+
 ## 0.2.1 - 2026-12-13
 
 - Documentation: full README with requirements, widget reference table, index
