@@ -38,26 +38,35 @@ class GlassButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool enabled = onPressed != null;
+    final TextStyle? baseStyle = Theme.of(context).textTheme.labelLarge;
+    final TextStyle effectiveStyle = enabled
+        ? (baseStyle ?? const TextStyle())
+        : (baseStyle ?? const TextStyle()).copyWith(
+            color: (baseStyle?.color ?? Colors.white).withValues(alpha: 0.45),
+          );
+
     Widget button = ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
         child: Material(
-          color: Colors.white.withValues(alpha: 0.16),
+          color: Colors.white.withValues(alpha: enabled ? 0.16 : 0.06),
           child: InkWell(
+            borderRadius: BorderRadius.circular(borderRadius),
             onTap: onPressed,
             child: Container(
               padding: padding,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(borderRadius),
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.3),
+                  color: Colors.white.withValues(alpha: enabled ? 0.30 : 0.12),
                 ),
               ),
               child: Text(
                 label,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.labelLarge,
+                style: effectiveStyle,
               ),
             ),
           ),
@@ -65,14 +74,13 @@ class GlassButton extends StatelessWidget {
       ),
     );
 
-    if (semanticsLabel != null) {
-      button = Semantics(
-        button: true,
-        label: semanticsLabel,
-        excludeSemantics: true,
-        child: button,
-      );
-    }
+    button = Semantics(
+      button: true,
+      enabled: enabled,
+      label: semanticsLabel,
+      excludeSemantics: semanticsLabel != null,
+      child: button,
+    );
 
     if (tooltip != null) {
       button = Tooltip(

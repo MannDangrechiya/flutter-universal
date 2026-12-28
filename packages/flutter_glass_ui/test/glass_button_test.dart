@@ -22,7 +22,7 @@ void main() {
     var pressed = false;
     await tester.pumpWidget(
       _host(
-        GlassButton(
+        const GlassButton(
           label: 'Disabled',
           onPressed: null,
         ),
@@ -32,7 +32,24 @@ void main() {
     expect(find.byType(InkWell), findsOneWidget);
     final inkWell = tester.widget<InkWell>(find.byType(InkWell));
     expect(inkWell.onTap, isNull);
-    // Tapping must not invoke the outer callback.
+
+    // Visibly dimmed Material background and border for disabled state.
+    final material = tester.widget<Material>(
+      find.descendant(
+        of: find.byType(GlassButton),
+        matching: find.byType(Material),
+      ),
+    );
+    expect(material.color?.a, lessThan(0.10));
+
+    final handle = tester.ensureSemantics();
+    final semantics = tester.getSemantics(find.byType(GlassButton));
+    expect(semantics.hasFlag(SemanticsFlag.isButton), isTrue);
+    expect(semantics.hasFlag(SemanticsFlag.hasEnabledState), isTrue);
+    expect(semantics.hasFlag(SemanticsFlag.isEnabled), isFalse);
+    handle.dispose();
+
+    // Tapping must not invoke any callback.
     await tester.tap(find.byType(GlassButton), warnIfMissed: false);
     expect(pressed, isFalse);
   });

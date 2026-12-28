@@ -10,6 +10,8 @@ screen-reader labels.
 Maintained in
 [MannDangrechiya/flutter-universal](https://github.com/MannDangrechiya/flutter-universal/tree/main/packages/flutter_glass_ui).
 
+![flutter_glass_ui example](screenshots/glass_demo.png)
+
 ## Install
 
 ```bash
