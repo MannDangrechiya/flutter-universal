@@ -42,14 +42,15 @@ class _PressableScaleState extends State<PressableScale> {
   @override
   Widget build(BuildContext context) {
     Widget content = GestureDetector(
-      onTapDown: _interactive ? (_) => setState(() => _pressed = true) : null,
-      onTapUp: _interactive
+      onTapDown: widget.enabled ? (_) => setState(() => _pressed = true) : null,
+      onTapUp: widget.enabled
           ? (_) {
               setState(() => _pressed = false);
               widget.onTap?.call();
             }
           : null,
-      onTapCancel: _interactive ? () => setState(() => _pressed = false) : null,
+      onTapCancel:
+          widget.enabled ? () => setState(() => _pressed = false) : null,
       child: AnimatedScale(
         scale: _pressed ? widget.scale : 1.0,
         duration: const Duration(milliseconds: 110),
