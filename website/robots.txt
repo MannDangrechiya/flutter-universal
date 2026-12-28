@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manndangrechiya.github.io/flutter-universal/sitemap.xml

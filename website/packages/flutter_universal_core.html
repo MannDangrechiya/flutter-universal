@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>flutter_universal_core — Failure, Evidence &amp; Audit Contracts for Dart</title>
+  <meta name="description" content="Pure Dart zero-dependency contracts for normalized Failure handling, four-state verification Evidence, and structured AuditReport models.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header><div class="container"><nav><a class="brand" href="../index.html">Flutter Universal</a><div class="nav-links"><a href="../index.html#packages">All Packages</a><a href="https://pub.dev/packages/flutter_universal_core">pub.dev</a><a href="https://github.com/MannDangrechiya/flutter-universal/tree/main/packages/flutter_universal_core">GitHub</a></div></nav></div></header>
+  <main class="container">
+    <section class="hero">
+      <h1>flutter_universal_core</h1>
+      <p>Zero-UI pure Dart primitives for normalized <code>Failure</code> contracts, four-state <code>Evidence</code> (<code>passed</code>, <code>failed</code>, <code>skipped</code>, <code>notApplicable</code>), and machine-readable <code>AuditReport</code> models.</p>
+      <div class="badges"><span class="badge">v1.1.0</span><span class="badge">160/160 Pub Points</span><span class="badge">Pure Dart</span></div>
+    </section>
+    <h2>Installation</h2>
+    <pre>dependencies:
+  flutter_universal_core: ^1.1.0</pre>
+    <h2>Quick Start</h2>
+    <pre>const failure = Failure(
+  source: FailureSource.network,
+  message: 'No connection',
+  retryable: true,
+);
+final json = failure.toJson();</pre>
+    <p>Compatibility: Dart 3.6+, all platforms (VM, Web, WASM).</p>
+  </main>
+  <footer><div class="container"><a href="../index.html">&larr; Back to Flutter Universal</a></div></footer>
+</body>
+</html>
